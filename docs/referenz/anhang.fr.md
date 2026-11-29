@@ -92,7 +92,9 @@ de page Swagger interactive.)*
 - [Kit de molette rotative #2414](https://forum.espuino.de/t/drehencoder-by-espuino/2414)
 - [MediaHub #4607](https://forum.espuino.de/t/espuino-mediahub/4607)
 - [LPCD #1664](https://forum.espuino.de/t/was-ist-lpcd-und-wie-funktioniert-es/1664)
-- [Liste de prix #3344](https://forum.espuino.de/t/preisliste/3344)
+
+Les fichiers de fabrication de la Complete (KiCad, Gerber, JLCPCB) se trouvent dans le dépôt du firmware sous
+[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1).
 
 *(Tous les liens du forum ci-dessus sont en allemand.)*
 

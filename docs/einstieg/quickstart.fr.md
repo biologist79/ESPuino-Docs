@@ -7,9 +7,12 @@ directement le [chapitre 7 · Premier démarrage](../inbetriebnahme/erststart.md
 est expliquée en détail et sans se presser.
 
 !!! tip "Prérequis"
-    Sur la [**Complete**](../hardware/complete.md), le firmware est déjà installé en usine – tu
-    n'as donc rien à flasher. (Les montages maison avec du matériel différent doivent d'abord
-    compiler leur propre firmware, voir [chapitre 13](../firmware/aktualisieren.md).)
+    Les [ponts de soudure](../hardware/aufbau.md#die-lotbrucken) de ta
+    [**Complete**](../hardware/complete.md) sont posés et le firmware est installé. Sur une carte
+    fraîchement fabriquée, tu le flashes d'abord avec
+    [l'outil de firmware dans le navigateur](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
+    (Les montages maison avec du matériel différent doivent compiler leur propre firmware, voir
+    [chapitre 13](../firmware/aktualisieren.md).)
 
 Voici comment obtenir le premier son :
 

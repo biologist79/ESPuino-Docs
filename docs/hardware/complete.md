@@ -12,9 +12,13 @@ Port-Expander für zusätzliche Anschlüsse und der SD-Kartenslot. Funktional bi
 das Gleiche wie die frühere mini4L, ist aber günstiger und deutlich schneller aufgebaut. Einzig die
 Kopfhörerplatine bleibt eine separate, optionale Ergänzung.
 
-Für dich heißt das konkret: Du bekommst die Platine **fertig bestückt**. SMD-Löten – also das feine
-Löten winziger Bauteile – ist bereits ab Werk erledigt. Was noch zu tun bleibt, ist das Anlöten
-einiger Drähte und Stecker, und das ist in [Kapitel 5](aufbau.md) beschrieben.
+Für dich heißt das konkret: Die Complete kommt **fertig bestückt** vom Platinenhersteller. Das
+SMD-Löten – also das feine Löten winziger Bauteile – musst du nicht selbst erledigen. Die
+Fertigungsdaten sind veröffentlicht, sodass du die Platine bei einem Hersteller wie JLCPCB samt
+Bestückung fertigen lassen kannst; wie das geht, steht unten bei
+[Selbst fertigen lassen](#selbst-fertigen-lassen). Was danach noch zu tun bleibt, ist das Setzen
+einiger Lötbrücken und das Anlöten einiger Drähte und Stecker. Beides ist in [Kapitel 5](aufbau.md)
+beschrieben.
 
 ## Technische Eckdaten
 
@@ -23,7 +27,7 @@ Bevor wir ins Detail gehen, die Fakten auf einen Blick:
 | Merkmal | Wert |
 | --- | --- |
 | Abmessungen | 72,2 × 70,6 mm, vier Befestigungslöcher (⌀ 3,2 mm) |
-| Aufbau | vierlagige Platine, fertig SMD-bestückt |
+| Aufbau | vierlagige Platine, SMD-Bestückung durch den Hersteller |
 | Controller | ESP32-WROVER, 16 MB Flash, 8 MB PSRAM |
 | Stromversorgung | Buck/Boost-Schaltregler (TPS63000), konstant 3,3 V |
 | Eingänge | USB-C und/oder Akku (LiPo oder LFP), beide verpolgeschützt |
@@ -31,7 +35,7 @@ Bevor wir ins Detail gehen, die Fakten auf einen Blick:
 | Verstärker | MAX98357A, ein Lautsprecherausgang (beide Kanäle summiert), ~1 W an 4 Ω |
 | Audiospeicher | microSD (SD-MMC, 1-Bit), FAT32 |
 | Erweiterung | PCA9555-Port-Expander für zusätzliche Ein-/Ausgänge |
-| Anschlüsse | JST-PH-Steckverbinder für RFID-Reader, Lautsprecher, Drehencoder, Neopixel, bis zu 5 Taster, Kopfhörerplatine, Lade-LED, Power-Off-Schalter und Akku; dazu USB-C und der Erweiterungsanschluss Ext.Conn1. Der I²C-Anschluss bleibt ab Werk unbestückt ([Details](#die-anschlusse-im-uberblick)). |
+| Anschlüsse | JST-PH-Steckverbinder für RFID-Reader, Lautsprecher, Drehencoder, Neopixel, bis zu 5 Taster, Kopfhörerplatine, Lade-LED, Power-Off-Schalter und Akku; dazu USB-C und der Erweiterungsanschluss Ext.Conn1. Den I²C-Anschluss lässt du besser unbestückt ([Details](#die-anschlusse-im-uberblick)). |
 
 Alles Weitere – welche Leitung wohin gehört, welche Lötbrücke was bewirkt – steht in den folgenden
 Abschnitten, unter anderem in der [Pinout-Referenz](#pinout-referenz-complete).
@@ -129,7 +133,7 @@ Die **Grundverstärkung** stellst du per Lötbrücke ein:
 
 | Lötbrücke | Grundverstärkung |
 | --- | --- |
-| **JP2** – ab Werk gesetzt | **+3 dB** |
+| **JP2** – empfohlen | **+3 dB** |
 | keine Brücke | +9 dB |
 | **JP3** | +15 dB |
 
@@ -137,35 +141,21 @@ Die **Grundverstärkung** stellst du per Lötbrücke ein:
     Die beiden Brücken schließen sich gegenseitig aus: Es darf immer nur **eine von beiden** gesetzt
     sein – oder eben keine, dann bleibt es bei +9 dB.
 
-Die Werkseinstellung JP2 (+3 dB) ist für eine Hörbox erfahrungsgemäß laut genug und hat einen
+Die empfohlene Einstellung JP2 (+3 dB) ist für eine Hörbox erfahrungsgemäß laut genug und hat einen
 angenehmen Nebeneffekt: Bei der niedrigeren Grundverstärkung liegen die **21 Lautstärkestufen der
 Software enger beieinander**, sodass sich die Lautstärke **feiner regeln** lässt. Die Details zu
 diesen Lötbrücken stehen bei den [Lötbrücken in Kapitel 5](aufbau.md#die-lotbrucken).
 
-## Versionen & Lieferumfang
+## Versionen
 
 Die aktuelle Revision der Complete ist **5.1**. Sie vereint beide Akkuvarianten auf **einer Platine** –
 ob LFP oder LiPo, legst du über die Lötbrücken **JP5/JP6** fest (siehe
-[Kapitel 5](aufbau.md#die-lotbrucken)). Der **Reset-Taster** wird seit 09/2026 ab Werk bestückt.
+[Kapitel 5](aufbau.md#die-lotbrucken)). Der **Reset-Taster** gehört zur Bestückung; nur bei älteren
+Platinen fehlt er.
 
 Von den wenigen früheren Platinen (Rev. 5.0/5.0.1) sind nur eine Handvoll im Umlauf; falls du eine
 solche besitzt, sind die kleinen Abweichungen bei den [Lötbrücken in Kapitel 5](aufbau.md#die-lotbrucken)
 vermerkt.
-
-Beim Kauf hast du die Auswahl zwischen drei Varianten – welche für dich passt, hängt davon ab, wie viel du selbst
-beisteuern möchtest (Details und Preise stehen in der
-[Preisliste #3344](https://forum.espuino.de/t/preisliste/3344)):
-
-- **Nur die Platine** – die fertig bestückte Complete allein, ohne weiteres Zubehör.
-- **Set 1** – die Platine samt der nötigen **Anschlussleitungen**.
-- **Set 2** – wie Set 1, zusätzlich mit der **Kopfhörerplatine**.
-
-!!! note "Akkutyp bei der Bestellung angeben"
-    Bei der Bestellung musst du angeben, ob du die **LiPo-** oder die **LFP-Version** möchtest. Der
-    passende Akkutyp wird ab Werk über die Lötbrücken auf der Platine vorkonfiguriert – du musst
-    daran also nichts selbst einstellen. Möchtest du später doch auf den anderen Akkutyp wechseln,
-    lässt sich das aber jederzeit nachträglich ändern, indem du ein bis zwei Lötbrücken umsetzt (mehr
-    dazu bei den Lötbrücken in [Kapitel 5](aufbau.md#die-lotbrucken)).
 
 ## Anschlüsse, Bedienelemente, Pinout
 
@@ -279,17 +269,22 @@ Damit du weißt, was die Complete bewusst *nicht* kann:
 
 ## Schaltpläne, 3D-Modell & Dokumente
 
-Wer tiefer einsteigen oder ein Gehäuse konstruieren möchte, findet im
-[Complete-Thread (#3817)](https://forum.espuino.de/t/espuino-complete/3817) die vollständigen
-Unterlagen – **Schaltpläne** (rev 5.0.1 und rev 5.1 als PDF) sowie ein **3D-Modell** der Platine
-(STEP-Datei). Die Befestigungslöcher sitzen in den vier Ecken (⌀ 3,2 mm); die genauen Abstände
-entnimmst du am besten dem 3D-Modell.
+Wer tiefer einsteigen oder ein Gehäuse konstruieren möchte, findet die vollständigen Unterlagen der
+Rev. 5.1 im Firmware-Repository unter
+[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1):
+den **Schaltplan** als PDF, den **Bestückungsplan** und das komplette **KiCad-Projekt**, aus dem sich
+auch ein 3D-Modell der Platine exportieren lässt. Im
+[Complete-Thread (#3817)](https://forum.espuino.de/t/espuino-complete/3817) liegen zusätzlich der
+Schaltplan und ein fertiges **3D-Modell** der Platine (STEP-Datei), beides für Rev. 5.1. Die
+Befestigungslöcher sitzen in den vier Ecken (⌀ 3,2 mm); die genauen Abstände entnimmst du am besten
+dem 3D-Modell.
 
 ## Für Fortgeschrittene: weitere Anschlüsse
 
 ???+ info "Ext.Conn1, Ext.Conn2, Ext.USB und der Port-Expander"
     Diese Anschlüsse brauchst du für einen normalen Aufbau **nicht** – sie sind für Sonderfälle
-    gedacht und teils ab Werk unbestückt (auf Wunsch bestückbar).
+    gedacht. Ext.Conn1, Ext.Conn2 und Ext.USB werden nicht mitbestückt; die passende Buchse oder
+    Stiftleiste lötest du bei Bedarf selbst ein.
 
     - **Ext.Conn1** führt zusätzliche Signale heraus: **3,3 V geschaltet** (nur im Betrieb aktiv, im
       Deep-Sleep aus), **3,3 V dauerhaft**, **Batterie +**, die noch freien **GPIO 0, 5 und 32** (mit
@@ -304,8 +299,39 @@ entnimmst du am besten dem 3D-Modell.
       anderem die Taster und einige Steuerleitungen und ist auch in
       [Kapitel 12](../vertiefung/erweiterte-themen.md) Thema.
 
-## Bestellen & Zubehör
+## Selbst fertigen lassen { #selbst-fertigen-lassen }
 
-Die Complete und optionales Zubehör – etwa die Kopfhörerplatine oder der Drehencoder-Bausatz –
-kannst du beim Entwickler beziehen. Was es gibt und was es kostet, steht in der
-[Preisliste im Forum (#3344)](https://forum.espuino.de/t/preisliste/3344).
+Alle Fertigungsdaten der Complete sind veröffentlicht, sodass du sie bei einem Platinenhersteller
+samt Bestückung fertigen lassen kannst. Die Dateien liegen im Firmware-Repository unter
+[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1),
+im Unterordner `JLCPCB` schon so aufbereitet, wie [JLCPCB](https://jlcpcb.com) sie erwartet:
+
+| Datei | Wofür |
+| --- | --- |
+| `Complete_with_buck_boost_TP63001.zip` | Gerber- und Bohrdaten – damit bestellst du die Platine selbst |
+| `bom.csv` | Stückliste mit den LCSC-Bauteilnummern – für den Bestückungsservice |
+| `positions.csv` | Lage und Drehung jedes Bauteils – ebenfalls für den Bestückungsservice |
+
+Bei der Bestellung lädst du zuerst die ZIP-Datei hoch, aktivierst dann die Bestückung (*PCB Assembly*)
+und lädst dort `bom.csv` und `positions.csv` hoch. Prüf vor dem Abschicken, ob alle Bauteile
+verfügbar sind, und schau dir die Bestückungsvorschau an: Sitzt ein Bauteil verdreht, korrigierst du
+das dort. Bauteile ohne LCSC-Nummer setzt der Hersteller nicht – dazu gehören die Stiftleisten und
+Buchsen für Ext.Conn1, Ext.Conn2 und Ext.USB, die Testpunkte und die Lötbrücken.
+
+Die Buchse für **I²C** (J16) steht dagegen in der Stückliste und würde mitbestückt. Wähl sie in der
+Bauteilliste ab, wenn du kein I²C-Gerät anschließen willst: Sie ist genauso fünfpolig wie die für
+den Drehencoder, und der Encoder-Stecker passt auch hinein. Warum das wichtig ist, steht in
+[Kapitel 5 → Was bestückt ist](aufbau.md#was-bestuckt-ist).
+
+Kommt die Platine bei dir an, bleiben drei Schritte, bevor sie läuft:
+
+1. **Lötbrücken setzen.** Bis auf JP4 sind alle offen. Ohne JP6 und JP8 funktioniert die Complete
+   nicht, und JP5 entscheidet über die Ladespannung – lies dazu unbedingt
+   [Kapitel 5 → Die Lötbrücken](aufbau.md#die-lotbrucken).
+2. **Firmware flashen.** Eine neu gefertigte Platine hat noch keine Firmware. Am einfachsten geht das
+   mit dem Firmware-Tool im Browser, siehe
+   [Kapitel 13](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
+3. **Anschließen und einbauen**, wie in [Kapitel 5](aufbau.md) beschrieben.
+
+Die Fertigungsdaten der **Kopfhörerplatine** und des **Drehencoder-Bausatzes** sollen ebenfalls
+veröffentlicht werden.

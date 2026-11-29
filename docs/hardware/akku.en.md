@@ -41,8 +41,8 @@ connector**:
 
 ## Connecting it
 
-The battery type is set on the board via solder bridges – pre-set at the factory according to your
-order, changeable later. Details are covered under the
+The battery type is set on the board via solder bridges that you set before switching on for the
+first time; they can be changed at any time. Details are covered under the
 [solder bridges in chapter 5](aufbau.md#die-lotbrucken).
 
 !!! warning "Always check the connector's polarity!"

@@ -42,8 +42,8 @@ le **connecteur JST-PH** adapté :
 
 ## Connexion
 
-Le type de batterie se règle sur la carte via des ponts de soudure – préréglés en usine selon ta
-commande, modifiables par la suite. Les détails se trouvent dans les
+Le type de batterie se règle sur la carte via des ponts de soudure, que tu poses avant la première
+mise sous tension ; ils restent modifiables à tout moment. Les détails se trouvent dans les
 [ponts de soudure au chapitre 5](aufbau.md#die-lotbrucken).
 
 !!! warning "Toujours vérifier la polarité du connecteur !"

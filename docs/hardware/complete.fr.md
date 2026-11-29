@@ -12,9 +12,13 @@ pour les connexions supplémentaires et le lecteur de carte SD. Sur le plan fonc
 donc essentiellement la même chose que l'ancienne mini4L, mais elle est moins chère et bien plus
 rapide à assembler. Seule la carte casque reste un complément séparé et optionnel.
 
-Concrètement, cela signifie : tu reçois la carte **entièrement assemblée**. La soudure CMS – c'est-à-dire
-la soudure fine des minuscules composants – est déjà faite en usine. Ce qu'il reste à faire, c'est
-souder quelques fils et connecteurs, ce qui est décrit au [chapitre 5](aufbau.md).
+Concrètement, cela signifie : la Complete arrive **entièrement assemblée** de chez le fabricant de
+circuits imprimés. Tu n'as pas à faire toi-même la soudure CMS – c'est-à-dire la soudure fine des
+minuscules composants. Les fichiers de fabrication sont publiés, tu peux donc faire fabriquer et
+assembler la carte par un fabricant comme JLCPCB ; la marche à suivre est décrite plus bas sous
+[La faire fabriquer soi-même](#selbst-fertigen-lassen). Ce qu'il reste à faire ensuite, c'est poser
+quelques ponts de soudure et souder quelques fils et connecteurs, ce qui est décrit au
+[chapitre 5](aufbau.md).
 
 ## Caractéristiques techniques
 
@@ -23,7 +27,7 @@ Avant d'entrer dans le détail, les faits en un coup d'œil :
 | Caractéristique | Valeur |
 | --- | --- |
 | Dimensions | 72,2 × 70,6 mm, quatre trous de fixation (⌀ 3,2 mm) |
-| Construction | carte quatre couches, entièrement assemblée en CMS |
+| Construction | carte quatre couches, assemblage CMS par le fabricant |
 | Contrôleur | ESP32-WROVER, 16 Mo de flash, 8 Mo de PSRAM |
 | Alimentation | régulateur à découpage buck/boost (TPS63000), 3,3 V constants |
 | Entrées | USB-C et/ou batterie (LiPo ou LFP), toutes deux protégées contre l'inversion de polarité |
@@ -31,7 +35,7 @@ Avant d'entrer dans le détail, les faits en un coup d'œil :
 | Amplificateur | MAX98357A, une sortie haut-parleur (les deux canaux mixés), ~1 W sur 4 Ω |
 | Stockage audio | microSD (SD-MMC, 1 bit), FAT32 |
 | Extension | extenseur de ports PCA9555 pour entrées/sorties supplémentaires |
-| Connecteurs | connecteurs JST-PH pour le lecteur RFID, le haut-parleur, la molette rotative, les Neopixels, jusqu'à 5 boutons, la carte casque, la LED de charge, l'interrupteur d'extinction et la batterie ; plus l'USB-C et le connecteur d'extension Ext.Conn1. Le connecteur I²C reste non peuplé en usine ([détails](#die-anschlusse-im-uberblick)). |
+| Connecteurs | connecteurs JST-PH pour le lecteur RFID, le haut-parleur, la molette rotative, les Neopixels, jusqu'à 5 boutons, la carte casque, la LED de charge, l'interrupteur d'extinction et la batterie ; plus l'USB-C et le connecteur d'extension Ext.Conn1. Mieux vaut laisser le connecteur I²C non peuplé ([détails](#die-anschlusse-im-uberblick)). |
 
 Tout le reste – quel fil va où, ce que fait chaque pont de soudure – est couvert dans les sections
 suivantes, notamment dans la [référence de brochage](#pinout-referenz-complete).
@@ -138,7 +142,7 @@ Le **gain de base** se règle via un pont de soudure :
 
 | Pont de soudure | Gain de base |
 | --- | --- |
-| **JP2** – posé en usine | **+3 dB** |
+| **JP2** – recommandé | **+3 dB** |
 | aucun pont | +9 dB |
 | **JP3** | +15 dB |
 
@@ -146,35 +150,20 @@ Le **gain de base** se règle via un pont de soudure :
     Les deux ponts s'excluent mutuellement : un seul des deux peut être posé à la fois – ou aucun,
     et on reste alors à +9 dB.
 
-Le réglage d'usine JP2 (+3 dB) s'avère généralement assez fort pour une boîte à histoires, et il a
+Le réglage recommandé JP2 (+3 dB) s'avère généralement assez fort pour une boîte à histoires, et il a
 un effet secondaire agréable : avec le gain de base plus faible, les **21 niveaux de volume du
 logiciel sont plus rapprochés**, ce qui permet de **régler le volume plus finement**. Les détails
 sur ces ponts de soudure se trouvent dans les [ponts de soudure au chapitre 5](aufbau.md#die-lotbrucken).
 
-## Versions & contenu de livraison
+## Versions
 
 La révision actuelle de la Complete est la **5.1**. Elle réunit les deux variantes de batterie sur
 **une seule carte** – LFP ou LiPo se choisit via les ponts de soudure **JP5/JP6** (voir
-[chapitre 5](aufbau.md#die-lotbrucken)). Le **bouton de réinitialisation** est posé en usine depuis
-09/2026.
+[chapitre 5](aufbau.md#die-lotbrucken)). Le **bouton de réinitialisation** fait partie de
+l'assemblage ; seules les cartes plus anciennes n'en ont pas.
 
 Seule une poignée des cartes précédentes (rév. 5.0/5.0.1) sont encore en circulation ; si tu en
 possèdes une, les petites différences sont indiquées dans les [ponts de soudure au chapitre 5](aufbau.md#die-lotbrucken).
-
-À l'achat, tu as le choix entre trois variantes – celle qui te convient dépend de ce que tu
-souhaites apporter toi-même (détails et prix dans la
-[liste de prix #3344](https://forum.espuino.de/t/preisliste/3344), forum en allemand) :
-
-- **La carte seule** – la Complete entièrement assemblée, sans autre accessoire.
-- **Set 1** – la carte avec les **câbles de connexion** nécessaires.
-- **Set 2** – comme le Set 1, avec en plus la **carte casque**.
-
-!!! note "Indiquer le type de batterie à la commande"
-    À la commande, tu dois indiquer si tu souhaites la version **LiPo** ou la version **LFP**. Le
-    type de batterie correspondant est préconfiguré en usine via les ponts de soudure sur la carte
-    – tu n'as donc rien à régler toi-même. Si tu souhaites plus tard passer à l'autre type de
-    batterie, cela reste modifiable par la suite en déplaçant un ou deux ponts de soudure (plus de
-    détails dans les ponts de soudure au [chapitre 5](aufbau.md#die-lotbrucken)).
 
 ## Connecteurs, éléments de commande, brochage
 
@@ -296,17 +285,21 @@ Pour que tu saches ce que la Complete ne fait volontairement *pas* :
 
 ## Schémas, modèle 3D & documents
 
-Pour aller plus loin ou concevoir un boîtier, le
+Pour aller plus loin ou concevoir un boîtier, la documentation complète de la rév. 5.1 se trouve
+dans le dépôt du firmware sous [Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1) : le **schéma** en PDF, le
+**plan d'assemblage** et le **projet KiCad** complet, à partir duquel tu peux aussi exporter un
+modèle 3D de la carte. Le
 [fil de discussion Complete (#3817)](https://forum.espuino.de/t/espuino-complete/3817) (forum en
-allemand) contient la documentation complète – les **schémas** (rév. 5.0.1 et rév. 5.1 en PDF)
-ainsi qu'un **modèle 3D** de la carte (fichier STEP). Les trous de fixation se trouvent dans les
-quatre coins (⌀ 3,2 mm) ; pour les espacements exacts, le modèle 3D est la meilleure source.
+allemand) contient en plus le schéma et un **modèle 3D** tout fait de la carte (fichier STEP),
+tous deux pour la rév. 5.1. Les trous de fixation se trouvent dans les quatre coins (⌀ 3,2 mm) ; pour les
+espacements exacts, le modèle 3D est la meilleure source.
 
 ## Pour les utilisateurs avancés : autres connecteurs
 
 ???+ info "Ext.Conn1, Ext.Conn2, Ext.USB et l'extenseur de ports"
     Ces connecteurs ne sont **pas nécessaires** pour un montage classique – ils sont destinés à des
-    cas particuliers et certains sont laissés non peuplés en usine (peuplables sur demande).
+    cas particuliers. Ext.Conn1, Ext.Conn2 et Ext.USB ne sont pas peuplés ; tu soudes toi-même la
+    prise ou la barrette correspondante si tu en as besoin.
 
     - **Ext.Conn1** sort des signaux supplémentaires : **3,3 V commutés** (actifs uniquement en
       fonctionnement, coupés en veille profonde), **3,3 V permanents**, **Batterie +**, les
@@ -322,8 +315,40 @@ quatre coins (⌀ 3,2 mm) ; pour les espacements exacts, le modèle 3D est la me
       interne, entre autres, les boutons et quelques lignes de commande, et est également abordé au
       [chapitre 12](../vertiefung/erweiterte-themen.md).
 
-## Commander & accessoires
+## La faire fabriquer soi-même { #selbst-fertigen-lassen }
 
-Tu peux te procurer la Complete et des accessoires optionnels – comme la carte casque ou le kit de
-molette rotative – auprès du développeur. Ce qui est disponible et son coût figurent dans la
-[liste de prix du forum (#3344)](https://forum.espuino.de/t/preisliste/3344) (en allemand).
+Tous les fichiers de fabrication de la Complete sont publiés, tu peux donc la faire fabriquer et
+assembler par un fabricant de circuits imprimés. Les fichiers se trouvent dans le dépôt du firmware
+sous [Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1), le sous-dossier `JLCPCB` étant déjà préparé comme
+[JLCPCB](https://jlcpcb.com) les attend :
+
+| Fichier | À quoi il sert |
+| --- | --- |
+| `Complete_with_buck_boost_TP63001.zip` | Fichiers Gerber et de perçage – pour commander la carte elle-même |
+| `bom.csv` | Nomenclature avec les références LCSC – pour le service d'assemblage |
+| `positions.csv` | Position et rotation de chaque composant – également pour le service d'assemblage |
+
+À la commande, tu téléverses d'abord le fichier ZIP, puis tu actives l'assemblage (*PCB Assembly*)
+et tu y téléverses `bom.csv` et `positions.csv`. Avant d'envoyer la commande, vérifie que tous les
+composants sont disponibles et regarde l'aperçu de l'assemblage : si un composant est tourné, tu le
+corriges à cet endroit. Les composants sans référence LCSC ne sont pas posés par le fabricant – cela
+concerne les barrettes et prises pour Ext.Conn1, Ext.Conn2 et Ext.USB, les points de test et les
+ponts de soudure.
+
+La prise **I²C** (J16), en revanche, figure dans la nomenclature et serait posée. Désélectionne-la
+dans la liste des composants si tu ne veux pas brancher de périphérique I²C : elle a le même nombre
+de broches (cinq) que celle de la molette rotative, et la fiche de l'encodeur y rentre aussi.
+Pourquoi c'est important est expliqué au [chapitre 5 → Ce qui est assemblé](aufbau.md#ce-qui-est-assemble).
+
+Une fois la carte arrivée, il reste trois étapes avant qu'elle fonctionne :
+
+1. **Poser les ponts de soudure.** Tous sont ouverts, sauf JP4. Sans JP6 et JP8, la Complete ne
+   fonctionne pas, et JP5 détermine la tension de charge – lis impérativement
+   [chapitre 5 → Les ponts de soudure](aufbau.md#die-lotbrucken).
+2. **Flasher le firmware.** Une carte fraîchement fabriquée n'a pas encore de firmware. Le plus simple
+   est l'outil de firmware dans le navigateur, voir
+   [chapitre 13](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
+3. **Câbler et monter**, comme décrit au [chapitre 5](aufbau.md).
+
+Les fichiers de fabrication de la **carte casque** et du **kit de molette rotative** doivent
+également être publiés.

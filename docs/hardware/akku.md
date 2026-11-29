@@ -40,8 +40,9 @@ den Schutz schon integriert und den passenden **JST-PH-Stecker**:
 
 ## Anschließen
 
-Der Akkutyp wird auf der Platine über Lötbrücken eingestellt – ab Werk je nach Bestellung, später
-änderbar. Details dazu stehen bei den [Lötbrücken in Kapitel 5](aufbau.md#die-lotbrucken).
+Der Akkutyp wird auf der Platine über Lötbrücken eingestellt, die du vor dem ersten Einschalten
+setzt; ändern lassen sie sich jederzeit. Details dazu stehen bei den
+[Lötbrücken in Kapitel 5](aufbau.md#die-lotbrucken).
 
 !!! warning "Immer die Polarität des Steckers prüfen!"
     Verlass dich nie blind auf den Stecker – gleiche die **Polarität** vor dem Anstecken mit dem

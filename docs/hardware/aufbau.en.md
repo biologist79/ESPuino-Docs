@@ -1,10 +1,9 @@
 # 5 · Wiring it up
 
 The good news first: assembling the [Complete](complete.md) is manageable. The board arrives
-**fully populated** – all the SMD soldering of the tiny components is already done, and the solder
-bridges that configure your device are already set at the factory to match your order. What's left
-is straightforward: solder a few wires, connect the rotary encoder, and put everything into the
-enclosure. No SMD, no special skills required.
+**fully populated** from the manufacturer – all the SMD soldering of the tiny components is already
+done. What's left is straightforward: set the solder bridges, solder a few wires, connect the rotary
+encoder, and put everything into the enclosure. No SMD, no special skills required.
 
 For guidance while building, the detailed
 [assembly tutorial in the forum (#3863)](https://forum.espuino.de/t/tutorial-aufbau-complete-platine-samt-inbetriebnahme-und-tipps/3863)
@@ -22,23 +21,34 @@ For guidance while building, the detailed
       **Neopixel**: swap the polarity here, and you get a short circuit that can, in the worst
       case, destroy the entire board.
 
-## What you get
+## What's populated
 
 Already populated are, among other things, the ESP32-WROVER, the amplifier, the charge controller,
-the voltage monitoring, the port expander, and the SD slot. A few optional connectors, on the other
-hand, are deliberately left unpopulated – most notably the one for **I²C**. Two reasons are behind
-that: first, I²C simply isn't needed yet. Second, the I²C connector has the same **five pins** as
-the one for the rotary encoder, so the two could easily be confused. Leaving the I²C connector
-unpopulated rules that out from the start.
+the voltage monitoring, the port expander, and the SD slot.
+
+The **I²C** connector deserves a special mention: it's in the bill of materials and gets populated
+unless you change that. That's only advisable, though, if you actually want to connect an I²C device
+such as a display – and ESPuino doesn't currently support that. The populated socket itself does no
+harm. But the I²C connector has the same **five pins** as the one for the rotary encoder, and there's
+a real risk of mixing them up: the encoder plug also fits the I²C socket. Leave the socket out, and
+that can't happen in the first place. How to deselect it when ordering is described in
+[chapter 3 → Having it made yourself](complete.md#selbst-fertigen-lassen).
 
 ## The solder bridges { #die-lotbrucken }
 
 Several solder bridges (jumpers) on the back set fundamental properties of the board – above all
-the battery type, the gain, and the RFID power supply. The good news up front: on your Complete,
-they're already set at the **factory to match your order** (typically: JP2 at +3 dB, JP4
-automatic, JP5 and JP6 depending on battery type, JP8 at the default). Normally, you don't need to
-touch any of this. If you want to change something later – switching battery type, say – here's
-what each jumper means. But the most important thing first:
+the battery type, the gain, and the RFID power supply.
+
+From the manufacturer, all solder bridges except JP4 arrive **open**, and you **must** set them
+yourself before switching the board on for the first time. For a normal build that means:
+
+- **JP6** to the battery type: 1+2 for LFP, 2+3 for LiPo,
+- **JP5** closed only for LiPo, left open for LFP,
+- **JP8** at 2+3 (default),
+- **JP2** closed (+3 dB, recommended).
+
+Without JP6 and JP8 the Complete doesn't work. If you want to change something later – switching
+battery type, say – here's what each jumper means. But the most important thing first:
 
 ![The back of the Complete with the labeled solder bridges JP1–JP8 and the Ext.conn1 pinout; next to it, for comparison, the front with the connectors](../assets/CompleteLoetbruecken.jpeg)
 
@@ -55,8 +65,8 @@ what each jumper means. But the most important thing first:
 
 | Jumper | Function | Positions |
 | --- | --- | --- |
-| **JP2 / JP3** | Base gain of the audio amplifier | **Never both at once!**<br>JP2 = +3 dB<br>JP3 = +15 dB<br>neither = +9 dB<br>**Set at the factory: JP2 (+3 dB)** – loud enough, and finer volume steps in software. |
-| **JP4** | Internal charge LED | Closes the circuit for the **on-board LED** that indicates charging (blinking/on/off – see [chapter 3 → Charging & the charge LED](complete.md#laden-lade-led)). Closed at the factory from rev. 5.1 onward (no soldering needed); before that, activate with 1+2. |
+| **JP2 / JP3** | Base gain of the audio amplifier | **Never both at once!**<br>JP2 = +3 dB<br>JP3 = +15 dB<br>neither = +9 dB<br>**Recommended: JP2 (+3 dB)** – loud enough, and finer volume steps in software. |
+| **JP4** | Internal charge LED | Closes the circuit for the **on-board LED** that indicates charging (blinking/on/off – see [chapter 3 → Charging & the charge LED](complete.md#laden-lade-led)). Already closed in the layout from rev. 5.1 onward (no soldering needed); before that, activate with 1+2. |
 | **JP5** | Charge cutoff voltage | set = 4.2 V (**LiPo**), open = 3.6 V (**LFP**) – ⚠️ see warning above. |
 | **JP6** | Undervoltage cutoff | 1+2 = **LFP** (~2.75 V), 2+3 = **LiPo** (~3.15 V). One of the two **must** be set and **must match the battery type** – ⚠️ see warning above. |
 | **JP8** | RFID power supply / LPCD | 2+3 = default (recommended), 1+2 = LPCD mode. **Must** be set. |
@@ -134,7 +144,7 @@ RST, BUSY, and IRQ are left unconnected (they do nothing there). Source:
 The ESPuino board has a **five-pin, reverse-polarity-safe JST-PH connector** for the rotary
 encoder. How the encoder gets connected to it depends on what you choose:
 
-- If you use **any other rotary encoder**, you only get a five-pin **JST-PH connecting cable**: its
+- If you use **any other rotary encoder**, you only need a five-pin **JST-PH connecting cable**: its
   connector goes into the ESPuino board, and you **solder the loose wires at the other end
   yourself** onto your encoder.
 
@@ -155,6 +165,8 @@ The kit consists of:
 - a small **adapter board** (with three pull-up resistors already populated),
 - a five-pin **JST-PH socket**, and
 - the matching **connecting cable**.
+
+The manufacturing files for the adapter board are to be published as well.
 
 ![The contents of the encoder kit side by side: the JST socket, the adapter board, the rotary encoder with its nut in a bag, and the ready-made connecting cable with plugs at both ends](../assets/EncoderBausatzTeile.jpeg)
 

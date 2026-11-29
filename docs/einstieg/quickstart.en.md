@@ -7,9 +7,12 @@ exactly *why* something happens at each step, skip this chapter and read the det
 a relaxed pace.
 
 !!! tip "Prerequisite"
-    On the [**Complete**](../hardware/complete.md), the firmware is already installed from the
-    factory – so there's nothing to flash. (Self-built devices with different hardware need to
-    compile their own firmware first, see [chapter 13](../firmware/aktualisieren.md).)
+    The [solder bridges](../hardware/aufbau.md#die-lotbrucken) of your
+    [**Complete**](../hardware/complete.md) are set and the firmware is installed. On a newly made
+    board, flash it first with the
+    [firmware tool in the browser](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
+    (Self-built devices with different hardware need to compile their own firmware, see
+    [chapter 13](../firmware/aktualisieren.md).)
 
 Here's how you get to the first sound:
 

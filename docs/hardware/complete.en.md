@@ -12,9 +12,12 @@ expander for extra connections, and the SD card slot. Functionally, it offers es
 as the earlier mini4L, but it's cheaper and considerably faster to assemble. Only the headphone
 board remains a separate, optional add-on.
 
-In practice, that means: you get the board **fully populated**. SMD soldering – the fine soldering
-of tiny components – is already done at the factory. What's left to do is soldering a few wires
-and connectors, which is covered in [chapter 5](aufbau.md).
+In practice, that means: the Complete comes **fully populated** from the board manufacturer. You
+don't have to do the SMD soldering – the fine soldering of tiny components – yourself. The
+manufacturing files are published, so you can have the board made and assembled by a manufacturer
+such as JLCPCB; how that works is described below under
+[Having it made yourself](#selbst-fertigen-lassen). What's left to do afterwards is setting a few
+solder bridges and soldering a few wires and connectors. Both are covered in [chapter 5](aufbau.md).
 
 ## Technical specifications
 
@@ -23,7 +26,7 @@ Before we go into detail, the facts at a glance:
 | Property | Value |
 | --- | --- |
 | Dimensions | 72.2 × 70.6 mm, four mounting holes (⌀ 3.2 mm) |
-| Construction | four-layer board, fully SMD-populated |
+| Construction | four-layer board, SMD assembly by the manufacturer |
 | Controller | ESP32-WROVER, 16 MB flash, 8 MB PSRAM |
 | Power supply | buck/boost switching regulator (TPS63000), constant 3.3 V |
 | Inputs | USB-C and/or battery (LiPo or LFP), both reverse-polarity protected |
@@ -31,7 +34,7 @@ Before we go into detail, the facts at a glance:
 | Amplifier | MAX98357A, one speaker output (both channels summed), ~1 W into 4 Ω |
 | Audio storage | microSD (SD-MMC, 1-bit), FAT32 |
 | Expansion | PCA9555 port expander for additional inputs/outputs |
-| Connectors | JST-PH connectors for the RFID reader, speaker, rotary encoder, Neopixels, up to 5 buttons, headphone board, charge LED, power-off switch, and battery; plus USB-C and the expansion connector Ext.Conn1. The I²C connector is left unpopulated from the factory ([details](#die-anschlusse-im-uberblick)). |
+| Connectors | JST-PH connectors for the RFID reader, speaker, rotary encoder, Neopixels, up to 5 buttons, headphone board, charge LED, power-off switch, and battery; plus USB-C and the expansion connector Ext.Conn1. The I²C connector is best left unpopulated ([details](#die-anschlusse-im-uberblick)). |
 
 Everything else – which wire goes where, what each solder bridge does – is covered in the following
 sections, including the [pinout reference](#pinout-referenz-complete).
@@ -132,7 +135,7 @@ You set the **base gain** with a solder bridge:
 
 | Solder bridge | Base gain |
 | --- | --- |
-| **JP2** – set at the factory | **+3 dB** |
+| **JP2** – recommended | **+3 dB** |
 | no bridge | +9 dB |
 | **JP3** | +15 dB |
 
@@ -140,35 +143,20 @@ You set the **base gain** with a solder bridge:
     The two bridges are mutually exclusive: only **one of the two** may ever be set – or neither,
     in which case it stays at +9 dB.
 
-The factory setting JP2 (+3 dB) tends to be loud enough for an audio box and has a pleasant side
+The recommended setting JP2 (+3 dB) tends to be loud enough for an audio box and has a pleasant side
 effect: at the lower base gain, the software's **21 volume steps sit closer together**, so you can
 **fine-tune the volume** more precisely. Details on these solder bridges are covered under the
 [solder bridges in chapter 5](aufbau.md#die-lotbrucken).
 
-## Versions & scope of delivery
+## Versions
 
 The current revision of the Complete is **5.1**. It combines both battery variants on **a single
 board** – whether LFP or LiPo is set via the solder bridges **JP5/JP6** (see
-[chapter 5](aufbau.md#die-lotbrucken)). The **reset button** has been populated at the factory
-since 09/2026.
+[chapter 5](aufbau.md#die-lotbrucken)). The **reset button** is part of the assembly; only older
+boards lack it.
 
 Only a handful of the earlier boards (rev. 5.0/5.0.1) are in circulation; if you happen to own one,
 the small differences are noted under the [solder bridges in chapter 5](aufbau.md#die-lotbrucken).
-
-When ordering, you can choose between three variants – which one suits you depends on how much you
-want to contribute yourself (details and prices are in the
-[price list #3344](https://forum.espuino.de/t/preisliste/3344), German-language forum):
-
-- **Board only** – the fully populated Complete on its own, with no further accessories.
-- **Set 1** – the board together with the necessary **connecting wires**.
-- **Set 2** – like Set 1, plus the **headphone board**.
-
-!!! note "Specify the battery type when ordering"
-    When ordering, you need to specify whether you want the **LiPo** or the **LFP** version. The
-    matching battery type is pre-configured at the factory via the solder bridges on the board – so
-    there's nothing for you to set yourself. If you decide to switch to the other battery type
-    later, that can still be changed afterwards by moving one or two solder bridges (more on that
-    under the solder bridges in [chapter 5](aufbau.md#die-lotbrucken)).
 
 ## Connectors, controls, pinout
 
@@ -284,17 +272,20 @@ So you know what the Complete deliberately *cannot* do:
 
 ## Schematics, 3D model & documents
 
-If you want to dig deeper or design an enclosure, the
-[Complete thread (#3817)](https://forum.espuino.de/t/espuino-complete/3817) (German-language forum)
-has the full documentation – **schematics** (rev 5.0.1 and rev 5.1 as PDF) and a **3D model** of the
-board (STEP file). The mounting holes sit in the four corners (⌀ 3.2 mm); for exact spacing, the 3D
-model is your best source.
+If you want to dig deeper or design an enclosure, the full documentation for rev. 5.1 is in the
+firmware repository under [Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1): the **schematic** as PDF, the
+**assembly drawing**, and the complete **KiCad project**, from which you can also export a 3D model
+of the board. The [Complete thread (#3817)](https://forum.espuino.de/t/espuino-complete/3817)
+(German-language forum) additionally has the schematic and a ready-made **3D model** of the board
+(STEP file), both for rev. 5.1. The mounting holes sit in the four corners (⌀ 3.2 mm); for exact spacing, the
+3D model is your best source.
 
 ## For the advanced: additional connectors
 
 ???+ info "Ext.Conn1, Ext.Conn2, Ext.USB, and the port expander"
-    You don't need these connectors for a normal build – they're meant for special cases and some
-    are left unpopulated at the factory (populated on request).
+    You don't need these connectors for a normal build – they're meant for special cases.
+    Ext.Conn1, Ext.Conn2, and Ext.USB aren't populated; you solder in the matching socket or pin
+    header yourself if you need one.
 
     - **Ext.Conn1** brings out additional signals: **switched 3.3 V** (active only during
       operation, off during deep sleep), **permanent 3.3 V**, **battery +**, the still-free
@@ -310,8 +301,39 @@ model is your best source.
       among other things, the buttons and a few control lines, and is also covered in
       [chapter 12](../vertiefung/erweiterte-themen.md).
 
-## Ordering & accessories
+## Having it made yourself { #selbst-fertigen-lassen }
 
-You can get the Complete and optional accessories – such as the headphone board or the rotary
-encoder kit – from the developer. What's available and what it costs is listed in the
-[forum price list (#3344)](https://forum.espuino.de/t/preisliste/3344) (German-language).
+All manufacturing files of the Complete are published, so you can have it made and assembled by a
+board manufacturer. The files are in the firmware repository under
+[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1), with the `JLCPCB` subfolder already prepared the way
+[JLCPCB](https://jlcpcb.com) expects them:
+
+| File | What for |
+| --- | --- |
+| `Complete_with_buck_boost_TP63001.zip` | Gerber and drill files – this is what you order the board itself with |
+| `bom.csv` | Bill of materials with LCSC part numbers – for the assembly service |
+| `positions.csv` | Position and rotation of every part – also for the assembly service |
+
+When ordering, upload the ZIP file first, then enable assembly (*PCB Assembly*) and upload
+`bom.csv` and `positions.csv` there. Before you submit, check that all parts are available and look
+at the assembly preview: if a part sits rotated, correct it there. Parts without an LCSC number
+aren't placed by the manufacturer – that includes the pin headers and sockets for Ext.Conn1,
+Ext.Conn2, and Ext.USB, the test points, and the solder bridges.
+
+The **I²C** socket (J16), on the other hand, is in the bill of materials and would be populated.
+Deselect it in the parts list unless you want to connect an I²C device: it has the same five pins as
+the one for the rotary encoder, and the encoder plug fits into it too. Why that matters is explained
+in [chapter 5 → What's populated](aufbau.md#whats-populated).
+
+Once the board arrives, three steps remain before it runs:
+
+1. **Set the solder bridges.** All of them except JP4 are open. Without JP6 and JP8 the Complete
+   doesn't work, and JP5 decides the charging voltage – be sure to read
+   [chapter 5 → The solder bridges](aufbau.md#die-lotbrucken).
+2. **Flash the firmware.** A newly made board has no firmware yet. The easiest way is the firmware
+   tool in the browser, see
+   [chapter 13](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
+3. **Wire it up and build it in**, as described in [chapter 5](aufbau.md).
+
+The manufacturing files of the **headphone board** and the **rotary encoder kit** are to be
+published as well.

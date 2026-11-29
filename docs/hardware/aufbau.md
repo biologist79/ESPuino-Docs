@@ -1,10 +1,9 @@
 # 5 · Anschließen
 
 Die gute Nachricht zuerst: Der Aufbau der [Complete](complete.md) ist überschaubar. Die Platine kommt **fertig
-bestückt** zu dir – das gesamte SMD-Löten der winzigen Bauteile ist bereits erledigt, und auch die
-Lötbrücken, die dein Gerät konfigurieren, sind ab Werk passend zu deiner Bestellung gesetzt. Was
-bleibt, ist übersichtlich: ein paar Drähte anlöten, den Drehencoder anschließen, alles ins Gehäuse
-bringen. Kein SMD, keine Spezialkenntnisse.
+bestückt** vom Hersteller – das gesamte SMD-Löten der winzigen Bauteile ist bereits erledigt. Was
+bleibt, ist übersichtlich: die Lötbrücken setzen, ein paar Drähte anlöten, den Drehencoder
+anschließen, alles ins Gehäuse bringen. Kein SMD, keine Spezialkenntnisse.
 
 Als Begleitung beim Aufbau eignet sich das ausführliche
 [Aufbau-Tutorial im Forum (#3863)](https://forum.espuino.de/t/tutorial-aufbau-complete-platine-samt-inbetriebnahme-und-tipps/3863),
@@ -21,23 +20,34 @@ zum [Encoder-Bausatz (#2414)](https://forum.espuino.de/t/drehencoder-by-espuino/
       Vertauschst du hier die Polarität, entsteht ein Kurzschluss, der im schlimmsten Fall die ganze
       Platine zerstört.
 
-## Was du bekommst
+## Was bestückt ist
 
 Bereits bestückt sind unter anderem der ESP32-WROVER, der Verstärker, der Laderegler, die
-Spannungsüberwachung, der Port-Expander und der SD-Slot. Ein paar optionale Steckverbinder bleiben
-dagegen bewusst unbestückt – allen voran der für **I²C**. Dahinter stecken zwei Überlegungen: Zum
-einen wird I²C bislang schlicht nicht gebraucht. Zum anderen ist der I²C-Anschluss genauso
-**fünfpolig** wie der für den Drehencoder, die beiden ließen sich also leicht verwechseln. Bleibt der
-I²C-Stecker unbestückt, kann das gar nicht erst passieren.
+Spannungsüberwachung, der Port-Expander und der SD-Slot.
+
+Eine Ausnahme verdient der Anschluss für **I²C**: Er steht in der Stückliste und wird mitbestückt,
+wenn du nichts änderst. Empfehlenswert ist das aber nur, wenn du dort tatsächlich ein I²C-Gerät wie
+ein Display anschließen willst – und das unterstützt ESPuino derzeit nicht. Die bestückte Buchse selbst
+schadet nicht. Der I²C-Anschluss ist aber genauso **fünfpolig** wie der für den
+Drehencoder, und es besteht akute Verwechslungsgefahr: Der Encoder-Stecker passt auch in die
+I²C-Buchse. Lässt du die Buchse weg, kann das gar nicht erst passieren. Wie du sie bei der Bestellung
+abwählst, steht in [Kapitel 3 → Selbst fertigen lassen](complete.md#selbst-fertigen-lassen).
 
 ## Die Lötbrücken { #die-lotbrucken }
 
 Auf der Rückseite sitzen mehrere Lötbrücken (Jumper), über die grundlegende Eigenschaften der Platine
-festgelegt werden – vor allem der Akkutyp, die Verstärkung und die RFID-Versorgung. Die gute Nachricht
-vorweg: Sie sind bei deiner Complete bereits **werkseitig passend zu deiner Bestellung** gesetzt
-(typisch: JP2 auf +3 dB, JP4 automatisch, JP5 und JP6 je nach Akkutyp, JP8 im Standard). Im Normalfall
-musst du hier also gar nichts anfassen. Willst du später etwas ändern – etwa den Akkutyp wechseln –,
-findest du unten, was jeder Jumper bedeutet. Vorher aber das Wichtigste:
+festgelegt werden – vor allem der Akkutyp, die Verstärkung und die RFID-Versorgung.
+
+Vom Hersteller kommen alle Lötbrücken bis auf JP4 **offen** bei dir an, und du **musst** sie selbst
+setzen, bevor du die Platine zum ersten Mal einschaltest. Für einen normalen Aufbau heißt das:
+
+- **JP6** auf den Akkutyp: 1+2 für LFP, 2+3 für LiPo,
+- **JP5** nur bei LiPo schließen, bei LFP offen lassen,
+- **JP8** auf 2+3 (Standard),
+- **JP2** schließen (+3 dB, empfohlen).
+
+Ohne JP6 und JP8 funktioniert die Complete nicht. Willst du später etwas ändern – etwa den Akkutyp
+wechseln –, findest du unten, was jeder Jumper bedeutet. Vorher aber das Wichtigste:
 
 ![Die Rückseite der Complete mit beschrifteten Lötbrücken JP1–JP8 sowie der Belegung von Ext.conn1; rechts daneben zum Vergleich die Vorderseite mit den Steckverbindern](../assets/CompleteLoetbruecken.jpeg)
 
@@ -54,8 +64,8 @@ findest du unten, was jeder Jumper bedeutet. Vorher aber das Wichtigste:
 
 | Jumper | Funktion | Stellungen |
 | --- | --- | --- |
-| **JP2 / JP3** | Grundverstärkung des Audio-Verstärkers | **Nie beide zugleich!**<br>JP2 = +3 dB<br>JP3 = +15 dB<br>keiner = +9 dB<br>**Ab Werk gesetzt: JP2 (+3 dB)** – laut genug und feinere Lautstärke-Abstufung per Software. |
-| **JP4** | Interne Lade-LED | Schließt den Stromkreis der **On-Board-LED**, die den Ladevorgang anzeigt (blinkt/leuchtet/aus – siehe [Kapitel 3 → Laden & Lade-LED](complete.md#laden-lade-led)). Ab Rev. 5.1 ab Werk geschlossen (kein Löten nötig); davor mit 1+2 zu aktivieren. |
+| **JP2 / JP3** | Grundverstärkung des Audio-Verstärkers | **Nie beide zugleich!**<br>JP2 = +3 dB<br>JP3 = +15 dB<br>keiner = +9 dB<br>**Empfohlen: JP2 (+3 dB)** – laut genug und feinere Lautstärke-Abstufung per Software. |
+| **JP4** | Interne Lade-LED | Schließt den Stromkreis der **On-Board-LED**, die den Ladevorgang anzeigt (blinkt/leuchtet/aus – siehe [Kapitel 3 → Laden & Lade-LED](complete.md#laden-lade-led)). Ab Rev. 5.1 im Layout bereits geschlossen (kein Löten nötig); davor mit 1+2 zu aktivieren. |
 | **JP5** | Ladeschluss-Spannung | gesetzt = 4,2 V (**LiPo**), offen = 3,6 V (**LFP**) – ⚠️ siehe Warnung oben. |
 | **JP6** | Unterspannungs-Wächter | 1+2 = **LFP** (~2,75 V), 2+3 = **LiPo** (~3,15 V). Einer von beiden **muss** gesetzt sein und **zum Akkutyp passen** – ⚠️ siehe Warnung oben. |
 | **JP8** | RFID-Versorgung / LPCD | 2+3 = Standard (empfohlen), 1+2 = LPCD-Modus. **Muss** gesetzt sein. |
@@ -132,7 +142,7 @@ nötig; RST, BUSY und IRQ lässt man weg (sie bewirken dort nichts). Quelle:
 Für den Drehencoder sitzt auf der ESPuino-Platine ein **fünfpoliger, verpolsicherer JST-PH-Anschluss**.
 Wie der Encoder dort hineinkommt, hängt davon ab, wofür du dich entscheidest:
 
-- Nimmst du einen **beliebigen anderen Drehencoder**, bekommst du lediglich eine fünfpolige
+- Nimmst du einen **beliebigen anderen Drehencoder**, brauchst du lediglich eine fünfpolige
   **JST-PH-Anschlussleitung**: Deren Stecker kommt in die ESPuino-Platine, die **losen Drähte am
   anderen Ende lötest du selbst** an deinen Encoder an.
 
@@ -154,6 +164,8 @@ Der Bausatz besteht aus:
 - einer kleinen **Adapterplatine** (mit drei bereits bestückten Pull-up-Widerständen),
 - einer fünfpoligen **JST-PH-Buchse** und
 - der passenden **Anschlussleitung**.
+
+Die Fertigungsdaten der Adapterplatine sollen veröffentlicht werden.
 
 ![Der Inhalt des Encoder-Bausatzes nebeneinander: die JST-Buchse, die Adapterplatine, der Drehencoder samt Mutter im Tütchen und die fertig konfektionierte Anschlussleitung mit Steckern an beiden Enden](../assets/EncoderBausatzTeile.jpeg)
 

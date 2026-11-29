@@ -1,10 +1,10 @@
 # 5 · Câblage
 
 D'abord la bonne nouvelle : le montage de la [Complete](complete.md) reste simple. La carte arrive
-**entièrement assemblée** – toute la soudure CMS des minuscules composants est déjà faite, et les
-ponts de soudure qui configurent ton appareil sont déjà réglés en usine selon ta commande. Ce qu'il
-reste à faire est réduit : souder quelques fils, connecter la molette rotative, tout mettre dans le
-boîtier. Pas de CMS, pas de compétences particulières nécessaires.
+**entièrement assemblée** de chez le fabricant – toute la soudure CMS des minuscules composants est
+déjà faite. Ce qu'il reste à faire est réduit : poser les ponts de soudure, souder quelques fils,
+connecter la molette rotative, tout mettre dans le boîtier. Pas de CMS, pas de compétences
+particulières nécessaires.
 
 Pour t'accompagner dans le montage, le
 [tutoriel de montage détaillé sur le forum (#3863)](https://forum.espuino.de/t/tutorial-aufbau-complete-platine-samt-inbetriebnahme-und-tipps/3863)
@@ -22,24 +22,34 @@ Pour t'accompagner dans le montage, le
       particulièrement critique pour le **Neopixel** : inverser la polarité ici crée un
       court-circuit qui peut, dans le pire des cas, détruire toute la carte.
 
-## Ce que tu reçois
+## Ce qui est assemblé
 
 Sont déjà assemblés, entre autres, l'ESP32-WROVER, l'amplificateur, le régulateur de charge, la
-surveillance de tension, l'extenseur de ports et le lecteur de carte SD. Quelques connecteurs
-optionnels restent en revanche volontairement non peuplés – en particulier celui pour l'**I²C**.
-Deux raisons à cela : d'une part, l'I²C n'est simplement pas encore utilisé. D'autre part, le
-connecteur I²C possède le même nombre de broches (**cinq**) que celui de la molette rotative, ce
-qui pourrait les faire confondre. En laissant le connecteur I²C non peuplé, cette confusion est
-exclue d'emblée.
+surveillance de tension, l'extenseur de ports et le lecteur de carte SD.
+
+Le connecteur **I²C** mérite une mention particulière : il figure dans la nomenclature et est posé si
+tu ne changes rien. Ce n'est toutefois recommandé que si tu veux vraiment y brancher un périphérique
+I²C comme un écran – et ESPuino ne le prend pas en charge actuellement. La prise posée ne pose en soi
+aucun problème. Mais le connecteur I²C a le même nombre de broches (**cinq**) que celui de la molette rotative,
+et le risque de confusion est réel : la fiche de l'encodeur rentre aussi dans la prise I²C. Si tu
+laisses la prise de côté, cela ne peut pas arriver. Comment la désélectionner à la commande est décrit
+au [chapitre 3 → La faire fabriquer soi-même](complete.md#selbst-fertigen-lassen).
 
 ## Les ponts de soudure { #die-lotbrucken }
 
 Plusieurs ponts de soudure (jumpers) au dos de la carte définissent des propriétés fondamentales de
-celle-ci – notamment le type de batterie, le gain et l'alimentation du lecteur RFID. La bonne
-nouvelle d'abord : sur ta Complete, ils sont déjà réglés **en usine selon ta commande**
-(typiquement : JP2 sur +3 dB, JP4 automatique, JP5 et JP6 selon le type de batterie, JP8 par
-défaut). En temps normal, tu n'as donc rien à toucher ici. Si tu veux changer quelque chose plus
-tard – par exemple changer de type de batterie –, voici ce que signifie chaque jumper. Mais d'abord,
+celle-ci – notamment le type de batterie, le gain et l'alimentation du lecteur RFID.
+
+De chez le fabricant, tous les ponts de soudure sauf JP4 arrivent **ouverts**, et tu **dois** les
+poser toi-même avant la première mise sous tension. Pour un montage classique, cela signifie :
+
+- **JP6** selon le type de batterie : 1+2 pour LFP, 2+3 pour LiPo,
+- **JP5** fermé uniquement pour LiPo, laissé ouvert pour LFP,
+- **JP8** sur 2+3 (par défaut),
+- **JP2** fermé (+3 dB, recommandé).
+
+Sans JP6 et JP8, la Complete ne fonctionne pas. Si tu veux changer quelque chose plus tard – par
+exemple changer de type de batterie –, voici ce que signifie chaque jumper. Mais d'abord,
 l'essentiel :
 
 ![L'arrière de la Complete avec les ponts de soudure JP1–JP8 étiquetés et le brochage d'Ext.conn1 ; à côté, pour comparaison, l'avant avec les connecteurs](../assets/CompleteLoetbruecken.jpeg)
@@ -58,8 +68,8 @@ l'essentiel :
 
 | Jumper | Fonction | Positions |
 | --- | --- | --- |
-| **JP2 / JP3** | Gain de base de l'amplificateur audio | **Jamais les deux à la fois !**<br>JP2 = +3 dB<br>JP3 = +15 dB<br>aucun = +9 dB<br>**Posé en usine : JP2 (+3 dB)** – assez fort, et gradation du volume plus fine côté logiciel. |
-| **JP4** | LED de charge interne | Ferme le circuit de la **LED embarquée** qui indique la charge (clignote/allumée/éteinte – voir [chapitre 3 → Charge & LED de charge](complete.md#laden-lade-led)). Fermé en usine à partir de la rév. 5.1 (pas de soudure nécessaire) ; avant cela, à activer avec 1+2. |
+| **JP2 / JP3** | Gain de base de l'amplificateur audio | **Jamais les deux à la fois !**<br>JP2 = +3 dB<br>JP3 = +15 dB<br>aucun = +9 dB<br>**Recommandé : JP2 (+3 dB)** – assez fort, et gradation du volume plus fine côté logiciel. |
+| **JP4** | LED de charge interne | Ferme le circuit de la **LED embarquée** qui indique la charge (clignote/allumée/éteinte – voir [chapitre 3 → Charge & LED de charge](complete.md#laden-lade-led)). Déjà fermé dans le layout à partir de la rév. 5.1 (pas de soudure nécessaire) ; avant cela, à activer avec 1+2. |
 | **JP5** | Tension de fin de charge | posé = 4,2 V (**LiPo**), ouvert = 3,6 V (**LFP**) – ⚠️ voir l'avertissement ci-dessus. |
 | **JP6** | Surveillance de sous-tension | 1+2 = **LFP** (~2,75 V), 2+3 = **LiPo** (~3,15 V). Un des deux **doit** être posé et **correspondre au type de batterie** – ⚠️ voir l'avertissement ci-dessus. |
 | **JP8** | Alimentation RFID / LPCD | 2+3 = standard (recommandé), 1+2 = mode LPCD. **Doit** être posé. |
@@ -140,7 +150,7 @@ allemand).
 La carte ESPuino dispose d'un **connecteur JST-PH cinq broches, protégé contre l'inversion de
 polarité**, pour la molette rotative. La façon dont l'encodeur s'y raccorde dépend de ton choix :
 
-- Si tu prends **un autre encodeur rotatif quelconque**, tu ne reçois qu'un **câble de connexion
+- Si tu prends **un autre encodeur rotatif quelconque**, il te suffit d'un **câble de connexion
   JST-PH** cinq broches : son connecteur se branche sur la carte ESPuino, et tu **soudes toi-même
   les fils nus à l'autre extrémité** sur ton encodeur.
 
@@ -163,6 +173,8 @@ Le kit se compose :
 - d'une petite **carte adaptatrice** (avec trois résistances pull-up déjà présentes),
 - d'une **prise JST-PH** cinq broches, et
 - du **câble de connexion** correspondant.
+
+Les fichiers de fabrication de la carte adaptatrice doivent également être publiés.
 
 ![Le contenu du kit encodeur côte à côte : la prise JST, la carte adaptatrice, la molette rotative avec son écrou dans un sachet et le câble de connexion tout fait, avec une fiche à chaque extrémité](../assets/EncoderBausatzTeile.jpeg)
 

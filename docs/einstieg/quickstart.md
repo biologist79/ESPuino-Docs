@@ -7,8 +7,11 @@ das ausführliche [Kapitel 7 · Erststart](../inbetriebnahme/erststart.md); dort
 Ruhe erklärt.
 
 !!! tip "Voraussetzung"
-    Bei der [**Complete**](../hardware/complete.md) ist die Firmware ab Werk installiert – du musst also nichts flashen.
-    (Selbstbauten mit abweichender Hardware müssen ihre Firmware zuerst selbst kompilieren, siehe
+    Die [Lötbrücken](../hardware/aufbau.md#die-lotbrucken) deiner [**Complete**](../hardware/complete.md)
+    sind gesetzt und die Firmware ist installiert. Auf einer neu gefertigten Platine flashst du sie
+    zuerst mit dem
+    [Firmware-Tool im Browser](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
+    (Selbstbauten mit abweichender Hardware müssen ihre Firmware selbst kompilieren, siehe
     [Kapitel 13](../firmware/aktualisieren.md).)
 
 So kommst du zum ersten Sound:
