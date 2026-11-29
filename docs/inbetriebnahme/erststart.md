@@ -7,11 +7,14 @@ Karte auflegst und ein Titel losspielt. Wir gehen die Schritte einzeln durch und
 auch, *warum* etwas passiert – dann kannst du im Zweifel selbst einschätzen, ob alles seine
 Richtigkeit hat.
 
-Eine Annahme vorweg: Auf deinem ESPuino ist bereits eine Firmware installiert. Bei der [**Complete**](../hardware/complete.md)
-ist das ab Werk der Fall – du musst also nichts flashen und kannst direkt loslegen.
+Eine Annahme vorweg: Auf deinem ESPuino ist bereits eine Firmware installiert. Eine frisch gefertigte
+[**Complete**](../hardware/complete.md) hat noch keine. Setz zuerst die
+[Lötbrücken](../hardware/aufbau.md#die-lotbrucken), flash dann die Firmware mit dem
+[Firmware-Tool im Browser](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser)
+und komm danach hierher zurück.
 
-Hast du deinen ESPuino dagegen **selbst gebaut**, kommt zuerst die Firmware. Hier gibt es eine
-Einschränkung, die du kennen solltest: Fertige, vorgebaute Firmware wird nur für die wenigen
+Weicht deine Hardware dagegen von Complete und mini4L ab, gibt es eine Einschränkung, die du kennen
+solltest: Fertige, vorgebaute Firmware wird nur für die wenigen
 Plattformen automatisch erzeugt, für die es fertige Builds gibt (Complete, mini4L und das ältere
 `lolin_d32_pro`). Für abweichende Eigenbauten gibt es also **nichts zum bloßen Aufspielen** – du
 musst dir mit **VS Code und pioarduino** selbst eine passende Firmware kompilieren. Wie das geht, steht in

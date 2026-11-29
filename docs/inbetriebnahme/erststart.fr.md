@@ -7,12 +7,14 @@ tension à la configuration du Wi-Fi, jusqu'au moment où tu poses la première 
 démarre. Nous allons parcourir les étapes une par une et expliquer chaque fois *pourquoi* telle
 chose se produit – ainsi, en cas de doute, tu pourras juger toi-même si tout est normal.
 
-Une hypothèse de départ : un firmware est déjà installé sur ton ESPuino. Sur la
-[**Complete**](../hardware/complete.md), c'est le cas dès la sortie d'usine – tu n'as donc rien à
-flasher et tu peux démarrer directement.
+Une hypothèse de départ : un firmware est déjà installé sur ton ESPuino. Une
+[**Complete**](../hardware/complete.md) fraîchement fabriquée n'en a pas encore. Pose d'abord les
+[ponts de soudure](../hardware/aufbau.md#die-lotbrucken), flashe ensuite le firmware avec
+[l'outil de firmware dans le navigateur](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser)
+et reviens ici ensuite.
 
-Si en revanche tu as **construit ton ESPuino toi-même**, le firmware vient d'abord. Il y a une
-limite à connaître ici : les firmwares prêts à l'emploi ne sont générés automatiquement que pour
+Si ton matériel diffère en revanche de la Complete et de la mini4L, il y a une limite à connaître
+ici : les firmwares prêts à l'emploi ne sont générés automatiquement que pour
 les rares plateformes disposant de builds tout faits (Complete, mini4L et l'ancien
 `lolin_d32_pro`). Pour un montage maison différent, il n'y a donc **rien à simplement flasher** – tu
 devras compiler toi-même un firmware adapté avec **VS Code et pioarduino**. La procédure est décrite

@@ -89,12 +89,12 @@ de page Swagger interactive.)*
 - [Complete #3817](https://forum.espuino.de/t/espuino-complete/3817)
 - [mini4L #1661](https://forum.espuino.de/t/espuino-mini-4layer/1661) · [Carte de développement D32 Pro #1109](https://forum.espuino.de/t/esp32-develboard-d32-pro-lifepo4/1109)
 - [Carte casque #1099](https://forum.espuino.de/t/kopfhoererplatine-basierend-auf-ms6324-und-tda1308-bzw-lm4808m/1099) · [support correspondant #3792](https://forum.espuino.de/t/traeger-fuer-kopfhoererplatine/3792)
-- [Kit de molette rotative #2414](https://forum.espuino.de/t/drehencoder-by-espuino/2414)
+- [Molette rotative #2414](https://forum.espuino.de/t/drehencoder-by-espuino/2414)
 - [MediaHub #4607](https://forum.espuino.de/t/espuino-mediahub/4607)
 - [LPCD #1664](https://forum.espuino.de/t/was-ist-lpcd-und-wie-funktioniert-es/1664)
 
-Les fichiers de fabrication de la Complete (KiCad, Gerber, JLCPCB) se trouvent dans le dépôt du firmware sous
-[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1).
+Les fichiers de fabrication (KiCad, Gerber, JLCPCB) se trouvent dans le dépôt du firmware sous
+[Hardware](https://github.com/biologist79/ESPuino/tree/master/Hardware) : pour la Complete, la mini4L, la carte casque et la carte adaptatrice de la molette.
 
 *(Tous les liens du forum ci-dessus sont en allemand.)*
 

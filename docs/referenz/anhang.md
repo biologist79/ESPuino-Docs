@@ -87,12 +87,12 @@ mit dem Code synchron. *(Optional später: als interaktive Swagger-Seite ins Han
 - [Complete #3817](https://forum.espuino.de/t/espuino-complete/3817)
 - [mini4L #1661](https://forum.espuino.de/t/espuino-mini-4layer/1661) · [D32-Pro-Develboard #1109](https://forum.espuino.de/t/esp32-develboard-d32-pro-lifepo4/1109)
 - [Kopfhörerplatine #1099](https://forum.espuino.de/t/kopfhoererplatine-basierend-auf-ms6324-und-tda1308-bzw-lm4808m/1099) · [Träger dafür #3792](https://forum.espuino.de/t/traeger-fuer-kopfhoererplatine/3792)
-- [Drehencoder-Bausatz #2414](https://forum.espuino.de/t/drehencoder-by-espuino/2414)
+- [Drehencoder #2414](https://forum.espuino.de/t/drehencoder-by-espuino/2414)
 - [MediaHub #4607](https://forum.espuino.de/t/espuino-mediahub/4607)
 - [LPCD #1664](https://forum.espuino.de/t/was-ist-lpcd-und-wie-funktioniert-es/1664)
 
-Die Fertigungsdaten der Complete (KiCad, Gerber, JLCPCB) liegen im Firmware-Repository unter
-[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1).
+Die Fertigungsdaten (KiCad, Gerber, JLCPCB) liegen im Firmware-Repository unter [Hardware](https://github.com/biologist79/ESPuino/tree/master/Hardware): für die
+Complete, die mini4L, die Kopfhörerplatine und die Adapterplatine des Drehencoders.
 
 ## Changelog { #changelog }
 

@@ -1,7 +1,7 @@
 # 16 · Appareils existants : mini4L
 
-La **mini4L** est le prédécesseur direct de la [Complete](../hardware/complete.md). Elle n'est plus
-vendue, mais reste entièrement prise en charge – donc si tu en possèdes une, tu es au bon endroit.
+La **mini4L** est le prédécesseur direct de la [Complete](../hardware/complete.md). Elle reste
+entièrement prise en charge – donc si tu en possèdes une, tu es au bon endroit.
 Pour éviter que ce manuel n'explique tout deux fois, ce chapitre se limite volontairement aux
 **différences** avec la Complete. Tout ce qui n'est pas mentionné ici – et c'est de loin la plus
 grande partie, de l'utilisation à l'interface web – fonctionne sur la mini4L exactement comme décrit
@@ -50,3 +50,14 @@ l'alimentation passe par un régulateur linéaire (LDO) au lieu du régulateur b
 Complete. Ce que cela implique est expliqué en détail au
 [chapitre 3 → alimentation](../hardware/complete.md#die-stromversorgung-und-warum-sie-so-wichtig-ist).
 **L'utilisation et l'interface web sont entièrement identiques** à celles de la Complete.
+
+## Fichiers de fabrication
+
+Les fichiers de fabrication de la carte porteuse mini4L (KiCad et JLCPCB) se trouvent dans le dépôt
+du firmware sous [Hardware/Mini4L](https://github.com/biologist79/ESPuino/tree/master/Hardware/Mini4L). La develboard enfichée n'en fait pas partie ; ses fichiers n'y sont pas inclus.
+
+!!! warning "Fichiers JLCPCB non vérifiés"
+    Les fichiers JLCPCB de la mini4L n'ont pas été revérifiés avant leur publication. Ils peuvent
+    contenir des erreurs ; en particulier, des composants peuvent être mal orientés dans le fichier
+    de placement. Avant de commander, vérifie chaque composant dans l'aperçu de placement par rapport
+    au layout, et ne commande d'abord que quelques cartes.

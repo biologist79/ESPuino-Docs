@@ -336,5 +336,8 @@ Once the board arrives, three steps remain before it runs:
    [chapter 13](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
 3. **Wire it up and build it in**, as described in [chapter 5](aufbau.md).
 
-The manufacturing files of the **headphone board** and the **rotary encoder kit** are to be
-published as well.
+The manufacturing files of the **headphone board** and of the **adapter board for the rotary
+encoder** are in the repository as well, under [Hardware/Headphones PCB](https://github.com/biologist79/ESPuino/tree/master/Hardware/Headphones%20PCB) and
+[Hardware/Rotary encoder baseplate](https://github.com/biologist79/ESPuino/tree/master/Hardware/Rotary%20encoder%20baseplate). The headphone board has one peculiarity:
+JLCPCB doesn't stock its DAC, the MS6324, as a regular part. How to get it anyway is explained in
+the README in its folder.

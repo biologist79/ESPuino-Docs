@@ -334,5 +334,8 @@ Kommt die Platine bei dir an, bleiben drei Schritte, bevor sie läuft:
    [Kapitel 13](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
 3. **Anschließen und einbauen**, wie in [Kapitel 5](aufbau.md) beschrieben.
 
-Die Fertigungsdaten der **Kopfhörerplatine** und des **Drehencoder-Bausatzes** sollen ebenfalls
-veröffentlicht werden.
+Auch die Fertigungsdaten der **Kopfhörerplatine** und der **Adapterplatine für den Drehencoder**
+liegen im Repository, unter [Hardware/Headphones PCB](https://github.com/biologist79/ESPuino/tree/master/Hardware/Headphones%20PCB) und
+[Hardware/Rotary encoder baseplate](https://github.com/biologist79/ESPuino/tree/master/Hardware/Rotary%20encoder%20baseplate). Bei der Kopfhörerplatine gibt es eine
+Besonderheit: Ihren DAC, den MS6324, führt JLCPCB nicht als reguläres Bauteil. Wie du ihn trotzdem
+bekommst, steht in der README in ihrem Ordner.

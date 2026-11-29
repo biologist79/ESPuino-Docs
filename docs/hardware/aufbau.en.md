@@ -9,7 +9,7 @@ For guidance while building, the detailed
 [assembly tutorial in the forum (#3863)](https://forum.espuino.de/t/tutorial-aufbau-complete-platine-samt-inbetriebnahme-und-tipps/3863)
 (German-language) is a good companion, along with the threads on the
 [Complete (#3817)](https://forum.espuino.de/t/espuino-complete/3817) and the
-[encoder kit (#2414)](https://forum.espuino.de/t/drehencoder-by-espuino/2414).
+[rotary encoder (#2414)](https://forum.espuino.de/t/drehencoder-by-espuino/2414).
 
 !!! danger "Two things can destroy your board – please take these seriously"
     - **Check the battery's polarity.** LFP batteries (including some from Eremit) have, at times,
@@ -94,12 +94,12 @@ wire color. What needs connecting:
   **DI**. Once again, polarity matters especially here: **reversed polarity on LEDs is
   particularly risky**, because it behaves like a **short circuit**.
 - the **buttons** (each two-pin).
-- the **rotary encoder**: goes into the five-pin connector. With the ESPuino encoder kit, it's just
+- the **rotary encoder**: goes into the five-pin connector. With the ESPuino adapter board, it's just
   **plugged in**; with a different encoder, you solder the wires yourself (more on that just
   below).
 - optionally the **headphone board**, which you plug into the six-pin connector.
 
-![The headphone board with the ready-made connecting cable it ships with – exactly how it's delivered](../assets/KopfhoererplatineKabel.jpeg)
+![The headphone board with the ready-made six-pin connecting cable](../assets/KopfhoererplatineKabel.jpeg)
 
 You can also screw the headphone board straight onto the case – that works, but it isn't a pretty
 solution. A **3D-printable holder** for the board to sit on is the nicer way:
@@ -144,36 +144,37 @@ RST, BUSY, and IRQ are left unconnected (they do nothing there). Source:
 The ESPuino board has a **five-pin, reverse-polarity-safe JST-PH connector** for the rotary
 encoder. How the encoder gets connected to it depends on what you choose:
 
-- If you use **any other rotary encoder**, you only need a five-pin **JST-PH connecting cable**: its
-  connector goes into the ESPuino board, and you **solder the loose wires at the other end
-  yourself** onto your encoder.
+- If you use a **ready-made encoder module** or **any other rotary encoder**, you only need a
+  five-pin **JST-PH connecting cable**: its connector goes into the ESPuino board, and you **solder
+  the loose wires at the other end yourself** onto your encoder.
 
     !!! warning "Own encoder: don't forget the pull-up resistors"
         If you use your own rotary encoder, make sure its board has **pull-up resistors** populated.
         Ready-made encoder modules normally have this, but it's still worth a quick check: if they're
         missing, you get **"ghost touches"** – ESPuino registers rotation that never actually happened.
-        The ESPuino encoder kit already has them on board, so you don't need to worry about it there.
+        The ESPuino adapter board already provides them, so you don't need to worry about it there.
 
-- With the **[ESPuino encoder kit](https://forum.espuino.de/t/drehencoder-by-espuino/2414)**,
-  **nothing needs soldering as far as the wiring goes**: it comes with a ready-made cable with
-  **connectors on both ends** – one side goes into the ESPuino board, the other into the encoder's
-  adapter board. Only the kit itself needs soldering, see just below.
+- With the **ESPuino adapter board**, **nothing needs soldering as far as the wiring goes**: the
+  small board carries the rotary encoder, the three pull-up resistors and a JST-PH socket. It's
+  connected with a cable with **connectors on both ends** – one side goes into the ESPuino board, the
+  other into the adapter board. Only the adapter board itself needs soldering, see just below.
 
-The kit consists of:
+The manufacturing files of the adapter board are in the firmware repository under
+[Hardware/Rotary encoder baseplate](https://github.com/biologist79/ESPuino/tree/master/Hardware/Rotary%20encoder%20baseplate). To build it, you'll need:
 
-- the **rotary encoder** itself,
-- a small **adapter board** (with three pull-up resistors already populated),
-- a five-pin **JST-PH socket**, and
-- the matching **connecting cable**.
+- the **adapter board** itself – if you have it made at JLCPCB, the manufacturer only assembles the
+  three pull-up resistors,
+- a **rotary encoder with push button** (which type fits exactly is in the
+  [forum (#2414)](https://forum.espuino.de/t/drehencoder-by-espuino/2414), German),
+- a five-pin, vertical **JST-PH socket** (B5B-PH-K), and
+- a five-pin **JST-PH cable with connectors on both ends**.
 
-The manufacturing files for the adapter board are to be published as well.
+![The parts side by side: the JST socket, the adapter board, the rotary encoder with its nut in a bag, and the connecting cable with plugs at both ends](../assets/EncoderBausatzTeile.jpeg)
 
-![The contents of the encoder kit side by side: the JST socket, the adapter board, the rotary encoder with its nut in a bag, and the ready-made connecting cable with plugs at both ends](../assets/EncoderBausatzTeile.jpeg)
+You solder the rotary encoder and the JST socket onto the adapter board yourself – on **opposite
+sides**.
 
-You do need to solder it together yourself, though: the rotary encoder and the JST socket go onto
-the adapter board – on **opposite sides**.
-
-!!! danger "Kit only: solder onto the correct side!"
+!!! danger "Solder onto the correct side!"
     The **rotary encoder** is inserted from the side that has the **rectangle printed on it**; the
     **JST socket** goes on the **other side**. To check: the printed marking (the rectangle or
     number) must end up **covered** by the respective component. Solder it the wrong way around,

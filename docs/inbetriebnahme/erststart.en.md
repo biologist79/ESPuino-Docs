@@ -7,12 +7,14 @@ you place the first card and a track starts playing. We'll go through the steps 
 explain *why* something happens at each point – so if in doubt, you can judge for yourself whether
 everything looks right.
 
-One assumption up front: firmware is already installed on your ESPuino. On the
-[**Complete**](../hardware/complete.md), that's the case from the factory – so there's nothing to
-flash and you can dive right in.
+One assumption up front: firmware is already installed on your ESPuino. A freshly made
+[**Complete**](../hardware/complete.md) doesn't have any yet. Set the
+[solder bridges](../hardware/aufbau.md#die-lotbrucken) first, then flash the firmware with the
+[firmware tool in the browser](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser)
+and come back here afterwards.
 
-If you **built your ESPuino yourself**, on the other hand, the firmware comes first. There's a
-limitation worth knowing here: ready-built firmware is only produced automatically for the few
+If your hardware differs from the Complete and the mini4L, on the other hand, there's a limitation
+worth knowing here: ready-built firmware is only produced automatically for the few
 platforms that have ready-made builds (Complete, mini4L, and the older `lolin_d32_pro`). For
 different self-built hardware, there's therefore **nothing you can simply flash** – you'll need to
 compile a matching firmware yourself using **VS Code and pioarduino**. How to do that is covered in

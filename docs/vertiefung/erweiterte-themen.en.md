@@ -75,7 +75,7 @@ For LPCD to work, though, several prerequisites need to come together:
 | --- | --- |
 | **Reader** | Only the **PN5180**. LPCD isn't possible with an RC522; in that case, the option can't be selected in the web interface. |
 | **PN5180 firmware** | At least **version 4.0**. Which version your reader has is reported by ESPuino in the log at startup. Updating the reader's firmware is doable, but a noticeable amount of work. |
-| **Solder bridges** | On the [Complete](../hardware/complete.md), **JP8** and **JP1** each need to be set to **1+2** (see [chapter 5 → The solder bridges](../hardware/aufbau.md#die-lotbrucken)). The standard wiring is set at the factory, not the LPCD variant. |
+| **Solder bridges** | On the [Complete](../hardware/complete.md), **JP8** and **JP1** each need to be set to **1+2** (see [chapter 5 → The solder bridges](../hardware/aufbau.md#die-lotbrucken)). For normal operation without LPCD, JP8 is set to 2+3 instead. |
 | **IRQ connection** | The IRQ line needs an RTC-capable GPIO. On the Complete, that's **GPIO 32**, which is then unavailable for anything else (it occupies Ext connector 1). On the [mini4L](../referenz/mini4l.md), `RFID_IRQ` is set to `99` at the factory, i.e. off, and would first need to be changed to 32. |
 | **Activation** | A checkbox in the web interface under [General → RFID](../bedienung/webinterface.md#tab-allgemein): **"Enable PN5180 LPCD"**. |
 

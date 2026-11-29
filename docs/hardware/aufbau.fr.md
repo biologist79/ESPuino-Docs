@@ -10,7 +10,7 @@ Pour t'accompagner dans le montage, le
 [tutoriel de montage détaillé sur le forum (#3863)](https://forum.espuino.de/t/tutorial-aufbau-complete-platine-samt-inbetriebnahme-und-tipps/3863)
 (en allemand) est une bonne référence, tout comme les fils de discussion sur la
 [Complete (#3817)](https://forum.espuino.de/t/espuino-complete/3817) et sur le
-[kit d'encodeur (#2414)](https://forum.espuino.de/t/drehencoder-by-espuino/2414).
+[molette rotative (#2414)](https://forum.espuino.de/t/drehencoder-by-espuino/2414).
 
 !!! danger "Deux choses peuvent détruire ta carte – à prendre au sérieux"
     - **Vérifie la polarité de la batterie.** Certaines batteries LFP (notamment chez Eremit) ont
@@ -98,12 +98,12 @@ JST-PH (2 mm), et – comme indiqué dans l'avertissement ci-dessus – tu te ba
   **une inversion de polarité sur des LED est particulièrement risquée**, car elle se comporte
   comme un **court-circuit**.
 - les **boutons** (deux broches chacun).
-- la **molette rotative** : se branche dans le connecteur cinq broches. Avec le kit d'encodeur
+- la **molette rotative** : se branche dans le connecteur cinq broches. Avec la carte adaptatrice
   ESPuino, elle se **branche simplement** ; avec un autre encodeur, tu soudes toi-même les fils
   (plus de détails juste en dessous).
 - éventuellement la **carte casque**, qui se branche dans le connecteur six broches.
 
-![La carte casque avec le câble de connexion tout fait fourni avec elle – exactement comme elle est livrée](../assets/KopfhoererplatineKabel.jpeg)
+![La carte casque avec le câble de connexion six broches tout fait](../assets/KopfhoererplatineKabel.jpeg)
 
 La carte casque peut aussi se visser directement sur le boîtier – cela fonctionne, mais ce n'est pas
 une belle solution. Un **support imprimable en 3D**, sur lequel la carte prend place, est plus
@@ -150,38 +150,39 @@ allemand).
 La carte ESPuino dispose d'un **connecteur JST-PH cinq broches, protégé contre l'inversion de
 polarité**, pour la molette rotative. La façon dont l'encodeur s'y raccorde dépend de ton choix :
 
-- Si tu prends **un autre encodeur rotatif quelconque**, il te suffit d'un **câble de connexion
-  JST-PH** cinq broches : son connecteur se branche sur la carte ESPuino, et tu **soudes toi-même
-  les fils nus à l'autre extrémité** sur ton encodeur.
+- Si tu prends un **module d'encodeur tout fait** ou **un autre encodeur rotatif quelconque**, il
+  te suffit d'un **câble de connexion JST-PH** cinq broches : son connecteur se branche sur la carte
+  ESPuino, et tu **soudes toi-même les fils nus à l'autre extrémité** sur ton encodeur.
 
     !!! warning "Encodeur personnel : ne pas oublier les résistances de tirage (pull-up)"
         Si tu utilises ton propre encodeur rotatif, vérifie que sa carte comporte bien des
         **résistances de tirage (pull-up)**. C'est normalement le cas sur les modules d'encodeur tout
         faits, mais un petit contrôle reste utile : si elles manquent, des **« faux contacts »**
-        apparaissent, ESPuino enregistrant alors des rotations qui n'ont jamais eu lieu. Sur le kit
-        d'encodeur ESPuino, elles sont déjà présentes, tu n'as donc pas à t'en soucier dans ce cas.
+        apparaissent, ESPuino enregistrant alors des rotations qui n'ont jamais eu lieu. La carte
+        adaptatrice ESPuino les prévoit déjà, tu n'as donc pas à t'en soucier dans ce cas.
 
-- Avec le **[kit d'encodeur ESPuino](https://forum.espuino.de/t/drehencoder-by-espuino/2414)**,
-  **rien n'est à souder côté câblage** : il est livré avec un câble tout fait, muni de
-  **connecteurs aux deux extrémités** – un côté se branche sur la carte ESPuino, l'autre sur la
-  carte adaptatrice de l'encodeur. Seul le kit lui-même nécessite de la soudure, voir juste en
-  dessous.
+- Avec la **carte adaptatrice ESPuino**, **rien n'est à souder côté câblage** : la petite carte
+  réunit la molette rotative, les trois résistances pull-up et une prise JST-PH. Elle se raccorde par
+  un câble muni de **connecteurs aux deux extrémités** – un côté se branche sur la carte ESPuino,
+  l'autre sur la carte adaptatrice. Seule la carte adaptatrice elle-même nécessite de la soudure,
+  voir juste en dessous.
 
-Le kit se compose :
+Les fichiers de fabrication de la carte adaptatrice se trouvent dans le dépôt du firmware sous
+[Hardware/Rotary encoder baseplate](https://github.com/biologist79/ESPuino/tree/master/Hardware/Rotary%20encoder%20baseplate). Pour l'assembler, il te faut :
 
-- de la **molette rotative** elle-même,
-- d'une petite **carte adaptatrice** (avec trois résistances pull-up déjà présentes),
-- d'une **prise JST-PH** cinq broches, et
-- du **câble de connexion** correspondant.
+- la **carte adaptatrice** elle-même – si tu la fais fabriquer chez JLCPCB, le fabricant ne monte
+  que les trois résistances pull-up,
+- une **molette rotative avec bouton-poussoir** (le type exact est indiqué sur le
+  [forum (#2414)](https://forum.espuino.de/t/drehencoder-by-espuino/2414), en allemand),
+- une **prise JST-PH** cinq broches verticale (B5B-PH-K), et
+- un **câble JST-PH** cinq broches **avec connecteurs aux deux extrémités**.
 
-Les fichiers de fabrication de la carte adaptatrice doivent également être publiés.
+![Les pièces côte à côte : la prise JST, la carte adaptatrice, la molette rotative avec son écrou dans un sachet et le câble de connexion avec une fiche à chaque extrémité](../assets/EncoderBausatzTeile.jpeg)
 
-![Le contenu du kit encodeur côte à côte : la prise JST, la carte adaptatrice, la molette rotative avec son écrou dans un sachet et le câble de connexion tout fait, avec une fiche à chaque extrémité](../assets/EncoderBausatzTeile.jpeg)
+Tu soudes toi-même la molette rotative et la prise JST sur la carte adaptatrice, chacune sur un
+**côté opposé**.
 
-Tu dois cependant l'assembler toi-même par soudure : la molette rotative et la prise JST se
-placent sur la carte adaptatrice, chacune sur un **côté opposé**.
-
-!!! danger "Kit uniquement : souder sur le bon côté !"
+!!! danger "Souder sur le bon côté !"
     La **molette rotative** s'insère du côté où le **rectangle est imprimé** ; la **prise JST**
     se place sur **l'autre côté**. Pour vérifier : le marquage imprimé (le rectangle ou le numéro)
     doit finir **recouvert** par le composant correspondant. Si tu soudes à l'envers, l'assemblage

@@ -1,6 +1,6 @@
 # 16 · Bestandsgeräte: mini4L
 
-Die **mini4L** ist der direkte Vorgänger der [Complete](../hardware/complete.md). Sie wird nicht mehr verkauft, ist aber
+Die **mini4L** ist der direkte Vorgänger der [Complete](../hardware/complete.md). Sie ist
 weiterhin voll unterstützt – wenn du also eine besitzt, bist du hier richtig. Damit dieses Handbuch
 nicht alles doppelt erklärt, beschränkt sich dieses Kapitel bewusst auf die **Unterschiede** zur
 Complete. Alles, was hier nicht erwähnt wird – und das ist der weitaus größte Teil, von der Bedienung
@@ -45,3 +45,14 @@ letztlich ein Hardware-Detail: Bei der mini4L läuft die Stromversorgung über e
 statt über den Buck/Boost-Regler der Complete. Was das bedeutet, ist in
 [Kapitel 3 → Stromversorgung](../hardware/complete.md#die-stromversorgung-und-warum-sie-so-wichtig-ist)
 ausführlich erklärt. **Bedienung und Webinterface sind vollständig identisch** zur Complete.
+
+## Fertigungsdaten
+
+Die Fertigungsdaten der mini4L-Trägerplatine (KiCad und JLCPCB) liegen im Firmware-Repository unter
+[Hardware/Mini4L](https://github.com/biologist79/ESPuino/tree/master/Hardware/Mini4L). Das eingesteckte Develboard gehört nicht dazu, seine Dateien sind dort nicht enthalten.
+
+!!! warning "JLCPCB-Dateien ungeprüft"
+    Die JLCPCB-Dateien der mini4L wurden vor der Veröffentlichung nicht noch einmal geprüft. Sie
+    können Fehler enthalten; insbesondere können Bauteile in der Bestückungsdatei verdreht sein.
+    Prüf vor einer Bestellung jedes Bauteil in der Bestückungsvorschau gegen das Layout und bestell
+    zunächst nur wenige Platinen.

@@ -87,12 +87,12 @@ page.)*
 - [Complete #3817](https://forum.espuino.de/t/espuino-complete/3817)
 - [mini4L #1661](https://forum.espuino.de/t/espuino-mini-4layer/1661) · [D32 Pro developer board #1109](https://forum.espuino.de/t/esp32-develboard-d32-pro-lifepo4/1109)
 - [Headphone board #1099](https://forum.espuino.de/t/kopfhoererplatine-basierend-auf-ms6324-und-tda1308-bzw-lm4808m/1099) · [holder for it #3792](https://forum.espuino.de/t/traeger-fuer-kopfhoererplatine/3792)
-- [Rotary encoder kit #2414](https://forum.espuino.de/t/drehencoder-by-espuino/2414)
+- [Rotary encoder #2414](https://forum.espuino.de/t/drehencoder-by-espuino/2414)
 - [MediaHub #4607](https://forum.espuino.de/t/espuino-mediahub/4607)
 - [LPCD #1664](https://forum.espuino.de/t/was-ist-lpcd-und-wie-funktioniert-es/1664)
 
-The manufacturing files of the Complete (KiCad, Gerber, JLCPCB) are in the firmware repository under
-[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1).
+The manufacturing files (KiCad, Gerber, JLCPCB) are in the firmware repository under [Hardware](https://github.com/biologist79/ESPuino/tree/master/Hardware): for
+the Complete, the mini4L, the headphone board and the adapter board of the rotary encoder.
 
 *(All forum links above are German-language.)*
 

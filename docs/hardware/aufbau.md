@@ -8,7 +8,7 @@ anschließen, alles ins Gehäuse bringen. Kein SMD, keine Spezialkenntnisse.
 Als Begleitung beim Aufbau eignet sich das ausführliche
 [Aufbau-Tutorial im Forum (#3863)](https://forum.espuino.de/t/tutorial-aufbau-complete-platine-samt-inbetriebnahme-und-tipps/3863),
 ergänzend die Threads zur [Complete (#3817)](https://forum.espuino.de/t/espuino-complete/3817) und
-zum [Encoder-Bausatz (#2414)](https://forum.espuino.de/t/drehencoder-by-espuino/2414).
+zum [Drehencoder (#2414)](https://forum.espuino.de/t/drehencoder-by-espuino/2414).
 
 !!! danger "Zwei Dinge können dein Board zerstören – bitte ernst nehmen"
     - **Prüfe die Polung des Akkus.** Bei LFP-Akkus (unter anderem von Eremit) gab es zwischenzeitlich
@@ -93,11 +93,11 @@ Anzuschließen sind:
   angeschlossen wird an **DI**. Hier gilt noch einmal besonders: auf die Polung achten – bei LEDs ist
   eine **Verpolung besonders heikel**, weil sie sich wie ein **Kurzschluss** verhält.
 - die **Tasten** (jeweils zweipolig).
-- der **Drehencoder**: kommt in den fünfpoligen Anschluss. Mit dem ESPuino-Encoder-Bausatz wird er nur
+- der **Drehencoder**: kommt in den fünfpoligen Anschluss. Mit der ESPuino-Adapterplatine wird er nur
   **gesteckt**, bei einem anderen Encoder lötest du die Leitungen selbst an (mehr dazu gleich unten).
 - optional die **Kopfhörerplatine**, die du in den sechspoligen Anschluss steckst.
 
-![Die Kopfhörerplatine mit der mitgelieferten, fertig konfektionierten Anschlussleitung – genau so wird sie geliefert](../assets/KopfhoererplatineKabel.jpeg)
+![Die Kopfhörerplatine mit der fertig konfektionierten sechspoligen Anschlussleitung](../assets/KopfhoererplatineKabel.jpeg)
 
 Die Kopfhörerplatine lässt sich im Gehäuse auch direkt festschrauben – das funktioniert, ist aber
 keine schöne Lösung. Angenehmer ist ein **3D-druckbarer Träger**, auf dem die Platine sitzt:
@@ -142,37 +142,38 @@ nötig; RST, BUSY und IRQ lässt man weg (sie bewirken dort nichts). Quelle:
 Für den Drehencoder sitzt auf der ESPuino-Platine ein **fünfpoliger, verpolsicherer JST-PH-Anschluss**.
 Wie der Encoder dort hineinkommt, hängt davon ab, wofür du dich entscheidest:
 
-- Nimmst du einen **beliebigen anderen Drehencoder**, brauchst du lediglich eine fünfpolige
-  **JST-PH-Anschlussleitung**: Deren Stecker kommt in die ESPuino-Platine, die **losen Drähte am
-  anderen Ende lötest du selbst** an deinen Encoder an.
+- Nimmst du ein **fertiges Encoder-Modul** oder einen **beliebigen anderen Drehencoder**, brauchst du
+  lediglich eine fünfpolige **JST-PH-Anschlussleitung**: Deren Stecker kommt in die ESPuino-Platine,
+  die **losen Drähte am anderen Ende lötest du selbst** an deinen Encoder an.
 
     !!! warning "Eigener Encoder: Pull-up-Widerstände nicht vergessen"
         Setzt du einen eigenen Drehencoder ein, achte darauf, dass auf dessen Platine
         **Pull-up-Widerstände** bestückt sind. Bei fertigen Encoder-Modulen ist das normalerweise der Fall –
         ein kurzer Blick lohnt sich trotzdem: Fehlen sie, kommt es zu **„Ghost-Touches"**, ESPuino
-        registriert dann Drehbewegungen, die gar nicht stattgefunden haben. Beim ESPuino-Encoder-Bausatz
-        sind sie bereits an Bord, dort musst du dich darum nicht kümmern.
+        registriert dann Drehbewegungen, die gar nicht stattgefunden haben. Auf der ESPuino-Adapterplatine
+        sind sie bereits vorgesehen, dort musst du dich darum nicht kümmern.
 
-- Mit dem **[ESPuino-Encoder-Bausatz](https://forum.espuino.de/t/drehencoder-by-espuino/2414)** wird
-  **nichts gelötet, was die Verkabelung angeht**: Ihm liegt eine fertig konfektionierte Leitung mit
-  **Steckern an beiden Enden** bei – eine Seite in die ESPuino-Platine, die andere in die
-  Adapterplatine des Encoders. Gelötet wird nur der Bausatz selbst, siehe gleich unten.
+- Mit der **ESPuino-Adapterplatine** wird **an der Verkabelung nichts gelötet**: Auf der kleinen
+  Platine sitzen der Drehencoder, die drei Pull-up-Widerstände und eine JST-PH-Buchse. Verbunden wird
+  sie über eine Leitung mit **Steckern an beiden Enden** – eine Seite in die ESPuino-Platine, die
+  andere in die Adapterplatine. Gelötet wird nur die Adapterplatine selbst, siehe gleich unten.
 
-Der Bausatz besteht aus:
+Die Fertigungsdaten der Adapterplatine liegen im Firmware-Repository unter
+[Hardware/Rotary encoder baseplate](https://github.com/biologist79/ESPuino/tree/master/Hardware/Rotary%20encoder%20baseplate). Für den Aufbau besorgst du dir:
 
-- dem **Drehencoder** selbst,
-- einer kleinen **Adapterplatine** (mit drei bereits bestückten Pull-up-Widerständen),
-- einer fünfpoligen **JST-PH-Buchse** und
-- der passenden **Anschlussleitung**.
+- die **Adapterplatine** selbst – lässt du sie bei JLCPCB fertigen, bestückt der Hersteller nur die
+  drei Pull-up-Widerstände,
+- einen **Drehencoder mit Taster** (welcher Typ genau passt, steht im
+  [Forum (#2414)](https://forum.espuino.de/t/drehencoder-by-espuino/2414)),
+- eine fünfpolige, stehende **JST-PH-Buchse** (B5B-PH-K) und
+- eine fünfpolige **JST-PH-Leitung mit Steckern an beiden Enden**.
 
-Die Fertigungsdaten der Adapterplatine sollen veröffentlicht werden.
+![Die Einzelteile nebeneinander: die JST-Buchse, die Adapterplatine, der Drehencoder samt Mutter im Tütchen und die Anschlussleitung mit Steckern an beiden Enden](../assets/EncoderBausatzTeile.jpeg)
 
-![Der Inhalt des Encoder-Bausatzes nebeneinander: die JST-Buchse, die Adapterplatine, der Drehencoder samt Mutter im Tütchen und die fertig konfektionierte Anschlussleitung mit Steckern an beiden Enden](../assets/EncoderBausatzTeile.jpeg)
+Drehencoder und JST-Buchse lötest du selbst auf die Adapterplatine – und zwar auf
+**entgegengesetzte Seiten**.
 
-Zusammenlöten musst du ihn allerdings selbst: Drehencoder und JST-Buchse kommen auf die
-Adapterplatine – und zwar auf **entgegengesetzte Seiten**.
-
-!!! danger "Nur beim Bausatz: auf die richtige Seite löten!"
+!!! danger "Auf die richtige Seite löten!"
     Der **Drehencoder** wird von der Seite eingesetzt, auf der das **Rechteck aufgedruckt** ist; die
     **JST-Buchse** kommt auf die **andere Seite**. Zur Kontrolle: Der Aufdruck (Rechteck bzw. Nummer)
     muss am Ende vom jeweiligen Bauteil **verdeckt** sein. Lötest du verkehrt herum, passt es nicht

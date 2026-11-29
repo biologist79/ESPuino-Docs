@@ -351,5 +351,8 @@ Une fois la carte arrivée, il reste trois étapes avant qu'elle fonctionne :
    [chapitre 13](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
 3. **Câbler et monter**, comme décrit au [chapitre 5](aufbau.md).
 
-Les fichiers de fabrication de la **carte casque** et du **kit de molette rotative** doivent
-également être publiés.
+Les fichiers de fabrication de la **carte casque** et de la **carte adaptatrice de la molette
+rotative** se trouvent également dans le dépôt, sous [Hardware/Headphones PCB](https://github.com/biologist79/ESPuino/tree/master/Hardware/Headphones%20PCB) et
+[Hardware/Rotary encoder baseplate](https://github.com/biologist79/ESPuino/tree/master/Hardware/Rotary%20encoder%20baseplate). La carte casque a une particularité :
+JLCPCB ne propose pas son DAC, le MS6324, comme composant standard. Comment te le procurer malgré
+tout est expliqué dans le README de son dossier.

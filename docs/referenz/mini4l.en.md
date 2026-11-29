@@ -1,7 +1,7 @@
 # 16 · Existing devices: mini4L
 
-The **mini4L** is the direct predecessor of the [Complete](../hardware/complete.md). It's no
-longer sold, but remains fully supported – so if you own one, you're in the right place. So this
+The **mini4L** is the direct predecessor of the [Complete](../hardware/complete.md). It
+remains fully supported – so if you own one, you're in the right place. So this
 handbook doesn't explain everything twice, this chapter deliberately limits itself to the
 **differences** from the Complete. Everything not mentioned here – and that's by far the largest
 part, from operation to the web interface – works on the mini4L exactly as described in the other
@@ -47,3 +47,14 @@ linear regulator (LDO) instead of the Complete's buck/boost regulator. What that
 in detail in
 [chapter 3 → power supply](../hardware/complete.md#die-stromversorgung-und-warum-sie-so-wichtig-ist).
 **Operation and the web interface are fully identical** to the Complete.
+
+## Manufacturing files
+
+The manufacturing files of the mini4L carrier board (KiCad and JLCPCB) are in the firmware
+repository under [Hardware/Mini4L](https://github.com/biologist79/ESPuino/tree/master/Hardware/Mini4L). The plugged-in develboard isn't part of them; its files are not included.
+
+!!! warning "JLCPCB files unchecked"
+    The JLCPCB files of the mini4L were not checked again before they were published. They may
+    contain errors; in particular, parts may be rotated wrongly in the placement file. Before
+    ordering, check every part in the placement preview against the layout, and order only a few
+    boards at first.
