@@ -273,7 +273,7 @@ So you know what the Complete deliberately *cannot* do:
 ## Schematics, 3D model & documents
 
 If you want to dig deeper or design an enclosure, the full documentation for rev. 5.1 is in the
-firmware repository under [Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1): the **schematic** as PDF, the
+firmware repository under [Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1): the **schematic** as PDF, the
 **assembly drawing**, and the complete **KiCad project**, from which you can also export a 3D model
 of the board. The [Complete thread (#3817)](https://forum.espuino.de/t/espuino-complete/3817)
 (German-language forum) additionally has the schematic and a ready-made **3D model** of the board
@@ -305,7 +305,7 @@ of the board. The [Complete thread (#3817)](https://forum.espuino.de/t/espuino-c
 
 All manufacturing files of the Complete are published, so you can have it made and assembled by a
 board manufacturer. The files are in the firmware repository under
-[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1), with the `JLCPCB` subfolder already prepared the way
+[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1), with the `JLCPCB` subfolder already prepared the way
 [JLCPCB](https://jlcpcb.com) expects them:
 
 | File | What for |

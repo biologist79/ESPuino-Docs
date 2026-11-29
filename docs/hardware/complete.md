@@ -271,7 +271,7 @@ Damit du weißt, was die Complete bewusst *nicht* kann:
 
 Wer tiefer einsteigen oder ein Gehäuse konstruieren möchte, findet die vollständigen Unterlagen der
 Rev. 5.1 im Firmware-Repository unter
-[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1):
+[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1):
 den **Schaltplan** als PDF, den **Bestückungsplan** und das komplette **KiCad-Projekt**, aus dem sich
 auch ein 3D-Modell der Platine exportieren lässt. Im
 [Complete-Thread (#3817)](https://forum.espuino.de/t/espuino-complete/3817) liegen zusätzlich der
@@ -303,7 +303,7 @@ dem 3D-Modell.
 
 Alle Fertigungsdaten der Complete sind veröffentlicht, sodass du sie bei einem Platinenhersteller
 samt Bestückung fertigen lassen kannst. Die Dateien liegen im Firmware-Repository unter
-[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1),
+[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1),
 im Unterordner `JLCPCB` schon so aufbereitet, wie [JLCPCB](https://jlcpcb.com) sie erwartet:
 
 | Datei | Wofür |

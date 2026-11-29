@@ -94,7 +94,7 @@ de page Swagger interactive.)*
 - [LPCD #1664](https://forum.espuino.de/t/was-ist-lpcd-und-wie-funktioniert-es/1664)
 
 Les fichiers de fabrication de la Complete (KiCad, Gerber, JLCPCB) se trouvent dans le dépôt du firmware sous
-[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1).
+[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1).
 
 *(Tous les liens du forum ci-dessus sont en allemand.)*
 

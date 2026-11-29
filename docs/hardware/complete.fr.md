@@ -286,7 +286,7 @@ Pour que tu saches ce que la Complete ne fait volontairement *pas* :
 ## Schémas, modèle 3D & documents
 
 Pour aller plus loin ou concevoir un boîtier, la documentation complète de la rév. 5.1 se trouve
-dans le dépôt du firmware sous [Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1) : le **schéma** en PDF, le
+dans le dépôt du firmware sous [Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1) : le **schéma** en PDF, le
 **plan d'assemblage** et le **projet KiCad** complet, à partir duquel tu peux aussi exporter un
 modèle 3D de la carte. Le
 [fil de discussion Complete (#3817)](https://forum.espuino.de/t/espuino-complete/3817) (forum en
@@ -319,7 +319,7 @@ espacements exacts, le modèle 3D est la meilleure source.
 
 Tous les fichiers de fabrication de la Complete sont publiés, tu peux donc la faire fabriquer et
 assembler par un fabricant de circuits imprimés. Les fichiers se trouvent dans le dépôt du firmware
-sous [Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1), le sous-dossier `JLCPCB` étant déjà préparé comme
+sous [Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1), le sous-dossier `JLCPCB` étant déjà préparé comme
 [JLCPCB](https://jlcpcb.com) les attend :
 
 | Fichier | À quoi il sert |

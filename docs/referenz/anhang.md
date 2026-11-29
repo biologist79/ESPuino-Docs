@@ -92,7 +92,7 @@ mit dem Code synchron. *(Optional später: als interaktive Swagger-Seite ins Han
 - [LPCD #1664](https://forum.espuino.de/t/was-ist-lpcd-und-wie-funktioniert-es/1664)
 
 Die Fertigungsdaten der Complete (KiCad, Gerber, JLCPCB) liegen im Firmware-Repository unter
-[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1).
+[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1).
 
 ## Changelog { #changelog }
 

@@ -92,7 +92,7 @@ page.)*
 - [LPCD #1664](https://forum.espuino.de/t/was-ist-lpcd-und-wie-funktioniert-es/1664)
 
 The manufacturing files of the Complete (KiCad, Gerber, JLCPCB) are in the firmware repository under
-[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/dev/Hardware/Complete/rev5.1).
+[Hardware/Complete/rev5.1](https://github.com/biologist79/ESPuino/tree/master/Hardware/Complete/rev5.1).
 
 *(All forum links above are German-language.)*
 
