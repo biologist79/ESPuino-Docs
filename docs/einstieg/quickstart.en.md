@@ -9,7 +9,8 @@ a relaxed pace.
 !!! tip "Prerequisite"
     The [solder bridges](../hardware/aufbau.md#die-lotbrucken) of your
     [**Complete**](../hardware/complete.md) are set and the firmware is installed. On a newly made
-    board, flash it first with the
+    board, set the solder bridges first – it can't be flashed before that – and then flash the
+    firmware with the
     [firmware tool in the browser](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
     (Self-built devices with different hardware need to compile their own firmware, see
     [chapter 13](../firmware/aktualisieren.md).)

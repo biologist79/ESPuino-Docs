@@ -9,7 +9,8 @@ est expliquée en détail et sans se presser.
 !!! tip "Prérequis"
     Les [ponts de soudure](../hardware/aufbau.md#die-lotbrucken) de ta
     [**Complete**](../hardware/complete.md) sont posés et le firmware est installé. Sur une carte
-    fraîchement fabriquée, tu le flashes d'abord avec
+    fraîchement fabriquée, tu poses d'abord les ponts de soudure – avant, elle ne peut pas être
+    flashée – puis tu flashes le firmware avec
     [l'outil de firmware dans le navigateur](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
     (Les montages maison avec du matériel différent doivent compiler leur propre firmware, voir
     [chapitre 13](../firmware/aktualisieren.md).)

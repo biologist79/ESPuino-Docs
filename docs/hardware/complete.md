@@ -328,8 +328,9 @@ Kommt die Platine bei dir an, bleiben drei Schritte, bevor sie läuft:
 1. **Lötbrücken setzen.** Bis auf JP4 sind alle offen. Ohne JP6 und JP8 funktioniert die Complete
    nicht, und JP5 entscheidet über die Ladespannung – lies dazu unbedingt
    [Kapitel 5 → Die Lötbrücken](aufbau.md#die-lotbrucken).
-2. **Firmware flashen.** Eine neu gefertigte Platine hat noch keine Firmware. Am einfachsten geht das
-   mit dem Firmware-Tool im Browser, siehe
+2. **Firmware flashen.** Eine neu gefertigte Platine hat noch keine Firmware. Das geht erst, wenn die
+   Lötbrücken aus Schritt 1 gesetzt sind, vorher lässt sich die Platine nicht flashen. Am
+   einfachsten geht es mit dem Firmware-Tool im Browser, siehe
    [Kapitel 13](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
 3. **Anschließen und einbauen**, wie in [Kapitel 5](aufbau.md) beschrieben.
 

@@ -330,8 +330,9 @@ Once the board arrives, three steps remain before it runs:
 1. **Set the solder bridges.** All of them except JP4 are open. Without JP6 and JP8 the Complete
    doesn't work, and JP5 decides the charging voltage – be sure to read
    [chapter 5 → The solder bridges](aufbau.md#die-lotbrucken).
-2. **Flash the firmware.** A newly made board has no firmware yet. The easiest way is the firmware
-   tool in the browser, see
+2. **Flash the firmware.** A newly made board has no firmware yet. This only works once the solder
+   bridges from step 1 are set; before that, the board can't be flashed. The easiest way is the
+   firmware tool in the browser, see
    [chapter 13](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
 3. **Wire it up and build it in**, as described in [chapter 5](aufbau.md).
 

@@ -345,8 +345,9 @@ Une fois la carte arrivée, il reste trois étapes avant qu'elle fonctionne :
 1. **Poser les ponts de soudure.** Tous sont ouverts, sauf JP4. Sans JP6 et JP8, la Complete ne
    fonctionne pas, et JP5 détermine la tension de charge – lis impérativement
    [chapitre 5 → Les ponts de soudure](aufbau.md#die-lotbrucken).
-2. **Flasher le firmware.** Une carte fraîchement fabriquée n'a pas encore de firmware. Le plus simple
-   est l'outil de firmware dans le navigateur, voir
+2. **Flasher le firmware.** Une carte fraîchement fabriquée n'a pas encore de firmware. Cela ne
+   fonctionne qu'une fois les ponts de soudure de l'étape 1 posés ; avant, la carte ne peut pas être
+   flashée. Le plus simple est l'outil de firmware dans le navigateur, voir
    [chapitre 13](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
 3. **Câbler et monter**, comme décrit au [chapitre 5](aufbau.md).
 

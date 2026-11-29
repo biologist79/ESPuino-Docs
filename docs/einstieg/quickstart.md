@@ -8,8 +8,8 @@ Ruhe erklärt.
 
 !!! tip "Voraussetzung"
     Die [Lötbrücken](../hardware/aufbau.md#die-lotbrucken) deiner [**Complete**](../hardware/complete.md)
-    sind gesetzt und die Firmware ist installiert. Auf einer neu gefertigten Platine flashst du sie
-    zuerst mit dem
+    sind gesetzt und die Firmware ist installiert. Auf einer neu gefertigten Platine setzt du zuerst die
+    Lötbrücken – vorher lässt sie sich nicht flashen – und flashst die Firmware dann mit dem
     [Firmware-Tool im Browser](../firmware/aktualisieren.md#der-bequemste-weg-das-firmware-tool-im-browser).
     (Selbstbauten mit abweichender Hardware müssen ihre Firmware selbst kompilieren, siehe
     [Kapitel 13](../firmware/aktualisieren.md).)
